@@ -136,7 +136,7 @@ required; it names the debt), then engage the same agent with `--shape
 lifecycle-integration` before the debt becomes the agent's normal condition.
 Dozens of targeted-work engagements each paid back by a separate
 lifecycle-integration job is the full lifecycle done twice at twice the cost
-(Pallas, 20 Oct 2026: 41 targeted + 37 integration in one day).
+(one day in October 2026: 41 targeted + 37 integration).
 
 **One engagement, one workspace.** The package does not refuse to reuse a
 workspace that holds lifecycle evidence as such; binding refuses a workspace

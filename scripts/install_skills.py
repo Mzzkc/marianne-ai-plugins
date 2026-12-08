@@ -3,7 +3,7 @@
 
 The plugin tree under ``marianne/skills/`` is the source of truth. Each
 harness (Claude Code, Codex, Gemini, ZCode, OpenCode, the shared ``.agents``
-surface, the registered Claude plugin cache, and on Ronin the Windows-side
+surface, the registered Claude plugin cache, and on a Windows host its own
 copies) keeps its own copy, and every copy lags the moment the source moves.
 This tool makes the distribution a single, repeatable, verified step::
 
