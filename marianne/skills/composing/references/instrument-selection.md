@@ -100,5 +100,8 @@ command should be one.
 - V335 (effort) and V337 (tools) refuse a key the profile cannot deliver. In a
   mixed fallback chain put `tools` and `effort` on the entry whose profile maps
   them, and run `mzt validate`. V336 notes a seat that names no model.
-- Independence rules for maker/judge pairs outrank cost.
+- Independence rules for maker/judge pairs outrank cost. Independence is
+  declared with `sheet.distinct_models`, not inferred: chain order, `spread`
+  and `balance` spread load and can seat a pair on one model under capacity
+  fallback (GH #607). Dispatch refuses to share and waits.
 - Right-sizing never removes a fallback.

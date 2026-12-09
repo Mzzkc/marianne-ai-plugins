@@ -69,15 +69,34 @@ Choose per role. One alias (or one class) across every sheet discards the
 granularity Marianne exists for: a recon sheet, a build sheet, three parallel
 reviewers and a synthesis sheet want different models and budgets. Declare an
 alias per role, bind it where that role plays, and for fan-out reviewers use a
-`chain` with `select: [spread]` (distinct models per voice) and `balance`
-(least-loaded entry at dispatch) so independence and throughput come from the
-score, not from luck. Reasoning effort is chosen per role like model and budget: `effort`
-rides on an alias `config` or a class entry as well as a sheet scope. A maker/judge PAIR (one analyst, one reviewer; one builder,
-one verdict) is not a fan-out: `spread` only separates voices within one alias.
-Cast the pair as two explicit chains in opposite orders, so the same index never
-names the same profile and one unavailable head moves one seat, not both. Never
-bind either seat to a capability class: a class resolves per venue, and a venue's
-class layer can seat both on one model after the money is spent
+`chain` with `select: [spread]` (a distinct entry per voice in the authored
+cast) and `balance` (least-loaded entry at dispatch) for throughput. Neither
+one GUARANTEES independence: they are a starting cast, and capacity fallback
+moves a sheet onto another voice's model as soon as its own head is full
+(GH #607). Reasoning effort is chosen per role like model and budget: `effort`
+rides on an alias `config` or a class entry as well as a sheet scope.
+
+Independence is declared, never inferred. When a maker and its judge (one
+analyst, one reviewer; one builder, one verdict), or the voices of a fan-out,
+must run on different models, say so in the score:
+
+```yaml
+sheet:
+  distinct_models:
+    - [2, 3]   # the maker and its judge never share a model
+    - [5]      # every voice of fanned-out stage 5
+```
+
+Dispatch refuses to seat two sheets of a group on one model: the second moves to
+a free entry of its own chain or waits until the first releases its model
+(`mzt status` shows `waiting for a distinct model`). `mzt validate` refuses a
+declaration the chains cannot satisfy (V352). A maker/judge PAIR is not a
+fan-out, so `spread` does not reach it: declare the pair. Two explicit chains
+in opposite orders are still worth writing, for AVAILABILITY only: with every
+instrument healthy the two start on different profiles, and one unavailable
+head moves one seat, not both. Never bind either seat to a capability class
+when the pair must differ: a class resolves per venue, and a venue's class
+layer can seat both on one model after the money is spent
 (`examples/engineering/artifact-analysis.yaml`, 2026-11-09: both seats on
 codex-cli; the release gate, which reads both context receipts, refused it).
 

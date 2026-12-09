@@ -48,13 +48,17 @@ A profile alias binds an instrument; it does not create a persistent person.
 sheet is the wrong pattern: recon, build, review and synthesis want different
 models, and the score is where that is said. Pin the model on every model seat (`instrument_config.model` or the alias `config`): an unpinned `claude-code` or `codex-cli` seat follows the operator's own CLI default, and `mzt validate` notes it (V336). Give each role its own alias and
 bind it on the movements or sheets that play that role. An alias may carry a
-`chain` of entries with `select` modifiers: `spread` gives a fan-out's voices
-distinct models from one alias (three reviewers, three models, no agreement
-by shared blind spot); `cycle` rotates across sheets; `cheapest`/`widest`
-order by the profile's model table; `balance` lets the conductor start on the
-least-loaded entry at dispatch. Modifiers compose in the order written. The
-chain's remaining entries are that sheet's fallbacks, so one alias states the
-route and its recovery together.
+`chain` of entries with `select` modifiers: `spread` casts a fan-out's voices
+on distinct entries from one alias; `cycle` rotates across sheets;
+`cheapest`/`widest` order by the profile's model table; `balance` lets the
+conductor start on the least-loaded entry at dispatch. Modifiers compose in the
+order written. The chain's remaining entries are that sheet's fallbacks, so one
+alias states the route and its recovery together. `spread` is a starting cast,
+not a guarantee: capacity fallback can later seat two voices on one model. When
+voices (or a maker and its judge) MUST differ, declare it with
+`sheet.distinct_models: [[5]]` (every voice of stage 5) or `[[2, 3]]` (sheets 2
+and 3); dispatch then refuses to share a model and waits, and `mzt validate`
+refuses a declaration the chains cannot satisfy (V352).
 For portable model work, `instrument: strong` (or another configured capability
 class) resolves to an ordered profile chain from `~/.marianne/classes.yaml` and
 the packaged default. Check the effective chain with `mzt instruments classes
