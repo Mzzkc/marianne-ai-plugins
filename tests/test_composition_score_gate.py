@@ -57,6 +57,25 @@ class CompositionScoreGateTests(unittest.TestCase):
             self.assertRegex(lock["candidate_sha256"], r"^[0-9a-f]{64}$")
             self.assertEqual(self.module.verify_lock(score, project, lock), [])
 
+    def test_score_dir_injection_resolves_like_the_runtime(self) -> None:
+        # The runtime anchors {{ score_dir }} at the score file's directory, and shipped
+        # examples inject "{{ score_dir }}/assets/...". The gate must render it the same way.
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            score, project, injected = self._fixture(root)
+            (root / "assets").mkdir()
+            moved = root / "assets" / "required.md"
+            injected.rename(moved)
+            data = yaml.safe_load(score.read_text(encoding="utf-8"))
+            data["sheet"]["prelude"] = [{"file": "{{ score_dir }}/assets/required.md", "as": "skill"}]
+            score.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+            self.assertEqual(self.module.check_score(score, project), [])
+            lock = self.module.build_lock(score, project)
+            self.assertEqual(self.module.verify_lock(score, project, lock), [])
+            moved.unlink()
+            findings = self.module.check_score(score, project)
+            self.assertTrue(any("missing" in f and "required.md" in f for f in findings), findings)
+
     def test_missing_required_injection_fails(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             score, project, injected = self._fixture(Path(temp))

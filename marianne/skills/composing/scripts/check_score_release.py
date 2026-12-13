@@ -84,6 +84,10 @@ def _template_vars(sheet: Sheet, total_sheets: int) -> dict[str, Any]:
         "voice_count": sheet.voice_count,
     }
     values.update(sheet.variables)
+    # The runtime anchors {{ score_dir }} at the score file's directory (Sheet.template_variables);
+    # render injection paths the same way, or a "{{ score_dir }}/assets/..." injection is refused.
+    if sheet.score_path is not None:
+        values["score_dir"] = str(sheet.score_path.parent)
     return values
 
 
