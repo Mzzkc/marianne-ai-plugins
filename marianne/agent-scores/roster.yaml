@@ -14,9 +14,9 @@ agents:
     targeted_work: scores/north/targeted-work.yaml
     lifecycle_integration: scores/north/lifecycle-integration.yaml
   asset_hashes:
-    scores/north/full-lifecycle.yaml: sha256:fbac531dc94595034a28fc32e2a147ad3cbb0f68935829cd21bbcd35c213c686
-    scores/north/lifecycle-integration.yaml: sha256:80c5101089aac731e6986057414e0d2234a2524787ec35de7432787373bef25d
-    scores/north/targeted-work.yaml: sha256:374a15d19fa5718ba7e3023b8eb1ae1a33cd8843dec966faf8e47bdcc04d1a1e
+    scores/north/full-lifecycle.yaml: sha256:0a3e571ac1d84b068f42aad8d001320b521b61bb0f4217c47ccdb50bf486579f
+    scores/north/lifecycle-integration.yaml: sha256:1eebc42a80ee3c809f1c4fd29a1b1a85378e19fea0f7bb05978306f9ca615e6f
+    scores/north/targeted-work.yaml: sha256:c7249007269b34e7afef62fbe3ed4f34d67a1db1c02db4079d56318d5ae9c2e7
     seeds/north/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/north/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/north/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -32,9 +32,9 @@ agents:
     targeted_work: scores/captain/targeted-work.yaml
     lifecycle_integration: scores/captain/lifecycle-integration.yaml
   asset_hashes:
-    scores/captain/full-lifecycle.yaml: sha256:1e0be3f3f7f32acbd13a575e9ca725dc2ed61d7ff364cbbf9acee6cd14c12075
-    scores/captain/lifecycle-integration.yaml: sha256:c6e315e5ad2787206df5a2c95ddc96b4649b4d73b45fce490ce04c1d0849e12f
-    scores/captain/targeted-work.yaml: sha256:47bec1f3863d97fec391dee033365b7ec30f1527a7709dc19b36ae7cbb3ee78d
+    scores/captain/full-lifecycle.yaml: sha256:7aa5485f0e2c20d2ad4a7f26aa3502fcab8dbd07369849bf854ee27c8a01fcf5
+    scores/captain/lifecycle-integration.yaml: sha256:fb4ce2e56a7bd24c7b91f5e791918ea57b8c5bc99716fb38f84cdb4ac159114c
+    scores/captain/targeted-work.yaml: sha256:9d21e3862614ccc2fdbae8a18223577b4987dde3b6310750fadca1d6efd3f055
     seeds/captain/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/captain/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/captain/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -50,9 +50,9 @@ agents:
     targeted_work: scores/atlas/targeted-work.yaml
     lifecycle_integration: scores/atlas/lifecycle-integration.yaml
   asset_hashes:
-    scores/atlas/full-lifecycle.yaml: sha256:5a55784b1cc7efca5160298a812e109214c1e0b5a771cd2ea1a582315763259e
-    scores/atlas/lifecycle-integration.yaml: sha256:1988edeb223f905364472a0146a249bee336d2a46fe182cb32a3171fb7f9cea3
-    scores/atlas/targeted-work.yaml: sha256:d7f1045fc2062f7938c6c49fb6bd43251c073854b3df64812505d71b6b3ed95a
+    scores/atlas/full-lifecycle.yaml: sha256:6db4d9455d6cef9e2680a4d6da5f76d8b8bdd2814b6c12a850330fbe33ad2eb5
+    scores/atlas/lifecycle-integration.yaml: sha256:47947ccf5c4b2f5040d18c495202f7c60084a61b96b4ec3c9b0aa0caaa5a701d
+    scores/atlas/targeted-work.yaml: sha256:8edf5729b46ba39f166dad1eca61bd9188c5d7d0e5bbe38789a492277afc7e3d
     seeds/atlas/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/atlas/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/atlas/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -68,9 +68,9 @@ agents:
     targeted_work: scores/tempo/targeted-work.yaml
     lifecycle_integration: scores/tempo/lifecycle-integration.yaml
   asset_hashes:
-    scores/tempo/full-lifecycle.yaml: sha256:d157113066b3faa13f1f6afb52ce9a5045d9ab8669c3d803897972d58b332ec7
-    scores/tempo/lifecycle-integration.yaml: sha256:abd1c9532419a56a2be20391f15ccba5ca9e839a4c49578ba9a68119069c384b
-    scores/tempo/targeted-work.yaml: sha256:6b12199bdd97195c418d98c82708763ee9af6aeb6b42e3132e9f75c61ee77ae8
+    scores/tempo/full-lifecycle.yaml: sha256:5e4ee6899e87e701dbf864d40dfa4024f8ebd997d0f1b513f7b33392a603e24e
+    scores/tempo/lifecycle-integration.yaml: sha256:e940151f3682f9216f4f48c31693c5cb15f81faebc1a8773426ef9ae623e7700
+    scores/tempo/targeted-work.yaml: sha256:067f4ba1f985188377d34c3e0d72fc40a41a4600119050fb1173f136ddff9ba1
     seeds/tempo/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/tempo/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/tempo/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -86,9 +86,9 @@ agents:
     targeted_work: scores/canyon/targeted-work.yaml
     lifecycle_integration: scores/canyon/lifecycle-integration.yaml
   asset_hashes:
-    scores/canyon/full-lifecycle.yaml: sha256:1cacf2c46a9a1526071586faf1a25c39adb40f8e7fab7d6f823ceb27856a09d2
-    scores/canyon/lifecycle-integration.yaml: sha256:7f5ed76c1223d1d622eacb0087f6f4553e3f786c75679664db43c58b2b13bf56
-    scores/canyon/targeted-work.yaml: sha256:fccb2a634b34aa680caf7edfeab5fa3880482bcb3c4937aa138dc34fe25c2a19
+    scores/canyon/full-lifecycle.yaml: sha256:faca11fa8698ec3f97ecbc5c7f88b74ebaab2215bf7b2b45ad8f2c394b9bdfb9
+    scores/canyon/lifecycle-integration.yaml: sha256:2876a78fa9e4555223bacb21ba06a5dc745a8c20542895ea67200a9abb98ebe0
+    scores/canyon/targeted-work.yaml: sha256:6c660db16b4c56da90d0e59df6174f72ab0a5e626461a2bb7d2b6a8bf0021178
     seeds/canyon/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/canyon/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/canyon/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -104,9 +104,9 @@ agents:
     targeted_work: scores/foundation/targeted-work.yaml
     lifecycle_integration: scores/foundation/lifecycle-integration.yaml
   asset_hashes:
-    scores/foundation/full-lifecycle.yaml: sha256:c740903df1835cef7d586def4925e786fdeb14eb8204538b543c409021a251a4
-    scores/foundation/lifecycle-integration.yaml: sha256:4d644cee251d930e6e071015df0fef13f9b809b0414b23ab0d7e1779c653eb34
-    scores/foundation/targeted-work.yaml: sha256:610ff2a7d1279fb04d3bfe555cd0363c4ebc575388fbf4e53ba4d98056287d06
+    scores/foundation/full-lifecycle.yaml: sha256:3f5ba797a05b945d386a02aa7d97808e79d4954c27f09501b8efe88bedc3070a
+    scores/foundation/lifecycle-integration.yaml: sha256:0b38db81eb536423f1ab47466e0ffe46df546be421b48da87e95e55711ec0efd
+    scores/foundation/targeted-work.yaml: sha256:b7d414bab0a7be636297722f9f9612c288b1c1c09e589491d80f2fc41cea9a8a
     seeds/foundation/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/foundation/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/foundation/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -122,9 +122,9 @@ agents:
     targeted_work: scores/blueprint/targeted-work.yaml
     lifecycle_integration: scores/blueprint/lifecycle-integration.yaml
   asset_hashes:
-    scores/blueprint/full-lifecycle.yaml: sha256:237b190aaf1db320a227b74231607ea60f17e02e29ee668a7e798a23546794b1
-    scores/blueprint/lifecycle-integration.yaml: sha256:673007c4ffa43b6293ea01a0dde463866104ad9f935f7a5511f7e82f044d04d5
-    scores/blueprint/targeted-work.yaml: sha256:2ed308a9beef5474a5d048f825484224955a4a0b17f15962f9db7ea6ae6a1ac4
+    scores/blueprint/full-lifecycle.yaml: sha256:c2abf9e19fa0a75541fc71d43d5fa5a4f168504c304cc43cffbab1a21ac2db18
+    scores/blueprint/lifecycle-integration.yaml: sha256:93d8a1c4547ec7db9bc9237221138fa8c582175c9a25f5965c375c98f4c05b49
+    scores/blueprint/targeted-work.yaml: sha256:3fae8851ff26622cb9f11d6f0316464f1c0f0d2215782bd6742d37de92b57b58
     seeds/blueprint/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/blueprint/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/blueprint/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -140,9 +140,9 @@ agents:
     targeted_work: scores/weaver/targeted-work.yaml
     lifecycle_integration: scores/weaver/lifecycle-integration.yaml
   asset_hashes:
-    scores/weaver/full-lifecycle.yaml: sha256:b1334bb8841721fa50e33f9ba00da31e2f036e637ee1bd3097a389a2de611dfb
-    scores/weaver/lifecycle-integration.yaml: sha256:160f36b173dfa78af5dbde0561c81cccd4d4e7116de36d9e1db409c7e04584e3
-    scores/weaver/targeted-work.yaml: sha256:b8fedf51f09baef0f8ad449ac51712d76d8dd3cfcd8bd94d4a3cfb915af4a341
+    scores/weaver/full-lifecycle.yaml: sha256:c2722e0583765d95a960051b668dcc5fca53df9c3eb1f758bd1837165e8daf1b
+    scores/weaver/lifecycle-integration.yaml: sha256:45ba376843647c2b1343afa25586ee261ef555c05e7ed0766e2af08ec6fa4580
+    scores/weaver/targeted-work.yaml: sha256:76e86114acc0cb07c8e9a35a1147b764725314bfea603f065e4fdd077968e42d
     seeds/weaver/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/weaver/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/weaver/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -158,9 +158,9 @@ agents:
     targeted_work: scores/circuit/targeted-work.yaml
     lifecycle_integration: scores/circuit/lifecycle-integration.yaml
   asset_hashes:
-    scores/circuit/full-lifecycle.yaml: sha256:3d7e8b70f6329493e6aa5f9fd46446081bd393bca354097ca5396f72a86e8e45
-    scores/circuit/lifecycle-integration.yaml: sha256:13c59ec7fe3dc7d6ee1f482126fe2c1472b5ae78f744ee7d87d475ae26c8f31a
-    scores/circuit/targeted-work.yaml: sha256:e34616bbc9cd12a2ec4934aa012037ce4839700687a7cd0b8bbca8e1db1f5bbd
+    scores/circuit/full-lifecycle.yaml: sha256:0a7e0241c4a2551ebfe831dc2c997ebccbf91e41e42b17cc60e554096d9595f5
+    scores/circuit/lifecycle-integration.yaml: sha256:cb0596a8c89c4647b912852545d02992e97eb0c4d4af784fa81399653cfa3c2a
+    scores/circuit/targeted-work.yaml: sha256:608de7abcf0fab89930551a9688650269b327371456f8ddea698aa3ec43e2498
     seeds/circuit/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/circuit/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/circuit/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -176,9 +176,9 @@ agents:
     targeted_work: scores/sentinel/targeted-work.yaml
     lifecycle_integration: scores/sentinel/lifecycle-integration.yaml
   asset_hashes:
-    scores/sentinel/full-lifecycle.yaml: sha256:66e44e5acd9e972d01df0711434eac6ba16aae689594a565d045f6b24cfb3b57
-    scores/sentinel/lifecycle-integration.yaml: sha256:d8b03e36c9f3b94b82aabcf0bf7f9319078d717d272d753e9af247a42300d8a8
-    scores/sentinel/targeted-work.yaml: sha256:b33306e6b4c2f44f7bf7a8d939446add502b3e00cafa4a11e3c7b01a088febfa
+    scores/sentinel/full-lifecycle.yaml: sha256:7b7f8027d7a714c9ed4c0f9f9e646a5fc6fcd9193e189062522e22fcbeab2054
+    scores/sentinel/lifecycle-integration.yaml: sha256:8f86fa1e3f2e3f6bcc5cc895fe2a2daf4b84a15c5733d450b0bc8ee654ea02ed
+    scores/sentinel/targeted-work.yaml: sha256:c2fd8995566e560d8a3f809ed2ef099bc310c43d143795e0cdfb78b7f3f297d3
     seeds/sentinel/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/sentinel/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/sentinel/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -194,9 +194,9 @@ agents:
     targeted_work: scores/warden/targeted-work.yaml
     lifecycle_integration: scores/warden/lifecycle-integration.yaml
   asset_hashes:
-    scores/warden/full-lifecycle.yaml: sha256:076b51742bbacf2f305c6dad358dcf595bdfd396364f82d127621dc4e58f4f49
-    scores/warden/lifecycle-integration.yaml: sha256:48712ad8186e980ee03548cee59db5dd9d5d0bc017a4d9f997b741719b132523
-    scores/warden/targeted-work.yaml: sha256:56bef6468a721e6ad95a950a259df242999c42791fad4ea912aaef95a365b237
+    scores/warden/full-lifecycle.yaml: sha256:b3fdb360ef8d78fe96bbf3262007bc34b72c427678e13966616c2ba8214b1470
+    scores/warden/lifecycle-integration.yaml: sha256:a1e64abfc7c14ea36540565bde2a2080a6a53d92dc9486394d07a2c4e299d82e
+    scores/warden/targeted-work.yaml: sha256:580a0d55cea103b250dc74453a07a560cd46946415b5a3186f8058526e0c1f8b
     seeds/warden/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/warden/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/warden/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -212,9 +212,9 @@ agents:
     targeted_work: scores/adversary/targeted-work.yaml
     lifecycle_integration: scores/adversary/lifecycle-integration.yaml
   asset_hashes:
-    scores/adversary/full-lifecycle.yaml: sha256:8960219f34889a74a276198c996bf7581efd0b2b0649e0eaee842c569c4e1394
-    scores/adversary/lifecycle-integration.yaml: sha256:617b7078bc1138dbb4de982419fa156b1ccd8369471e64fa872d68b30194dc8e
-    scores/adversary/targeted-work.yaml: sha256:faf778b9556aeb05aea6119077840bc43876efda0fa7895d64b03ab904aaf254
+    scores/adversary/full-lifecycle.yaml: sha256:484871338fcdb50d4f3bd9080fc7250d9189f697ee55f454674e93eb03c43a65
+    scores/adversary/lifecycle-integration.yaml: sha256:43f9a1b1e7fc2a9458770b6b9cc2a0c0b51d44471e76ff0436b7f3ce4bcc10a1
+    scores/adversary/targeted-work.yaml: sha256:eb384eb75435a88f016105cb4c1633ae142af5f68d72bfb4651f27dd95b9c539
     seeds/adversary/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/adversary/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/adversary/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -230,9 +230,9 @@ agents:
     targeted_work: scores/breakpoint/targeted-work.yaml
     lifecycle_integration: scores/breakpoint/lifecycle-integration.yaml
   asset_hashes:
-    scores/breakpoint/full-lifecycle.yaml: sha256:ab8daac51b261c62ce3bfebc20169f667b84040f27d0df6705949a111fdd2f3a
-    scores/breakpoint/lifecycle-integration.yaml: sha256:e31e14a3e388c1e4976d32b082f1c0fbe51207b15fab041f321a9fdf1a860d92
-    scores/breakpoint/targeted-work.yaml: sha256:d23e0e7c8afc89221d33731ff242aa1665c12e2d75a61227a1af09bc329905fb
+    scores/breakpoint/full-lifecycle.yaml: sha256:ed0bf7209db8965027a3d4012805897816c19ea2f638e66e0477e8432d54f451
+    scores/breakpoint/lifecycle-integration.yaml: sha256:cd8664fd02f27da6f689a754177bb84b1614e18e0dbc8df844631c0921e42f7d
+    scores/breakpoint/targeted-work.yaml: sha256:e3d2d3b70a6d7cc07c59803a31b04abb509cfbe98752e8ab42dd83f72be33b27
     seeds/breakpoint/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/breakpoint/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/breakpoint/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -248,9 +248,9 @@ agents:
     targeted_work: scores/axiom/targeted-work.yaml
     lifecycle_integration: scores/axiom/lifecycle-integration.yaml
   asset_hashes:
-    scores/axiom/full-lifecycle.yaml: sha256:64506a11d2cd2da092aeb83630291704572232cb95b4e36ade81c21c65ae3739
-    scores/axiom/lifecycle-integration.yaml: sha256:e2c81797e7df596acb8b276819d35991069e2221cf35222153b33fec141022de
-    scores/axiom/targeted-work.yaml: sha256:bab318e8916b16194866d5117868fa8932c2dcb2615ed56b5ecaf389e00d159f
+    scores/axiom/full-lifecycle.yaml: sha256:af2a2167736217622d93b95e3cafebf4290e064f1e23e26641cfe23717c060ed
+    scores/axiom/lifecycle-integration.yaml: sha256:803927fae6d56339c8c092a6a9c5f3149424274ec46424bbb7620e1192ed299e
+    scores/axiom/targeted-work.yaml: sha256:8a3346b442a26e8335dd2d0928062f384bd533f9b4aa936272ea556b00cafa1a
     seeds/axiom/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/axiom/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/axiom/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -266,9 +266,9 @@ agents:
     targeted_work: scores/theorem/targeted-work.yaml
     lifecycle_integration: scores/theorem/lifecycle-integration.yaml
   asset_hashes:
-    scores/theorem/full-lifecycle.yaml: sha256:573e5fed86971baad25baf9a7d1008d36d7e962098145402039d6cf751cf4db3
-    scores/theorem/lifecycle-integration.yaml: sha256:ee328c21d1b8f8d74fe83a2440c7f78cedde280e61d97888844225ce2fe81dbb
-    scores/theorem/targeted-work.yaml: sha256:3553e2b5109331ff104dcd33fafd526cd6033d3a7eb92db1c080687ff696edd7
+    scores/theorem/full-lifecycle.yaml: sha256:1c586dcad360bb8dc56519d98712f2af75d2c50f8860af6b80d7452429a1f94e
+    scores/theorem/lifecycle-integration.yaml: sha256:6c103c09dada35d9af2ed1e10e7e14eaf3d4295debf57141c5c3cb57901bd0b6
+    scores/theorem/targeted-work.yaml: sha256:2f0bda2d0bb3b7d5a83bcf367b53f76a032236f2622a91ea9e3e8893938df28a
     seeds/theorem/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/theorem/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/theorem/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -284,9 +284,9 @@ agents:
     targeted_work: scores/prism/targeted-work.yaml
     lifecycle_integration: scores/prism/lifecycle-integration.yaml
   asset_hashes:
-    scores/prism/full-lifecycle.yaml: sha256:eec1bfdc34efa7e82dfbc5fe5cbfa2f958903ec368fe6e6025dcbc5df42b053a
-    scores/prism/lifecycle-integration.yaml: sha256:92bb1fb3580d951eb05516f39e218355cedf36e0f418d7bac0b48d1f77bfc06b
-    scores/prism/targeted-work.yaml: sha256:0cfcdd4a8fdfe4b7c24b2420d5bbcdbab48a7156f82105af49da8eb72d02d18d
+    scores/prism/full-lifecycle.yaml: sha256:32ec7eac6cc3990154ff3d6c63d769b60d8da170e0c017aabbdfb78dd876881d
+    scores/prism/lifecycle-integration.yaml: sha256:380600823f2ace5ad4b1fc831bdf9fff200f7da5fafd38f1ec5e173f3f9a9aef
+    scores/prism/targeted-work.yaml: sha256:e12c8af37e95c7e00962b3f12e8d74e75cb6aa49af1ae3cd8e127cd103c8478e
     seeds/prism/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/prism/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/prism/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -302,9 +302,9 @@ agents:
     targeted_work: scores/litmus/targeted-work.yaml
     lifecycle_integration: scores/litmus/lifecycle-integration.yaml
   asset_hashes:
-    scores/litmus/full-lifecycle.yaml: sha256:baf0c166707a9709c750d02a82007514f897af0aeec3e93052403fe3ff807ab2
-    scores/litmus/lifecycle-integration.yaml: sha256:d4533f63ae7b3cbdd03a968a8a2ba53bec0acd489a5c1a5305b5199f275cda55
-    scores/litmus/targeted-work.yaml: sha256:b7b57cbcdf597bda7dc63395d6149bfea1e0de65781560775775396ecd724d2f
+    scores/litmus/full-lifecycle.yaml: sha256:f77b65716df347ec66fce7d855de23ee6420fb4bf6ff662e26c5e6b0f9fcaa78
+    scores/litmus/lifecycle-integration.yaml: sha256:e9c409eab57850207b9ab14a3e0cfe641ad6c415c242492219d183a202d9cb2d
+    scores/litmus/targeted-work.yaml: sha256:42c96234304e7fd57e66f0569b9031bda2063fb125fac6c36efae220ce2f992c
     seeds/litmus/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/litmus/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/litmus/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -320,9 +320,9 @@ agents:
     targeted_work: scores/oracle/targeted-work.yaml
     lifecycle_integration: scores/oracle/lifecycle-integration.yaml
   asset_hashes:
-    scores/oracle/full-lifecycle.yaml: sha256:fc244e155be0594787add33f56de8485ed57b73eb8e95374ae541b000662e6fa
-    scores/oracle/lifecycle-integration.yaml: sha256:01c836ae5307070b8add96404ec1e663b8a8ac5357c05985e80f755b1e2e8344
-    scores/oracle/targeted-work.yaml: sha256:d4f06d06922b771c56dbbae2fac27433e386db77e56fbbbeb546bf3af548317b
+    scores/oracle/full-lifecycle.yaml: sha256:d0a3d6e5974b9cecd829e4f18ed47535eac4bf13fe47e04e0418b16edce2aadf
+    scores/oracle/lifecycle-integration.yaml: sha256:9036404e2e07b470a11cf5137520a9d43979c932b1f951512a2beafc3f3258d4
+    scores/oracle/targeted-work.yaml: sha256:9efd3e441a47faff538b989fd302f32290238eb63333243d1526bfc5be7a8c96
     seeds/oracle/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/oracle/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/oracle/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -338,9 +338,9 @@ agents:
     targeted_work: scores/compass/targeted-work.yaml
     lifecycle_integration: scores/compass/lifecycle-integration.yaml
   asset_hashes:
-    scores/compass/full-lifecycle.yaml: sha256:c574f5351a87eb21dd9283b5a069bbe1b10d3458c32a620517545dd99cd4c769
-    scores/compass/lifecycle-integration.yaml: sha256:45cdc88394e6f76887aba02db3915523a1a0745beebfe461c83a68484e60123b
-    scores/compass/targeted-work.yaml: sha256:2b8397965c25a61381ea9320ea6d8a6f45f44bec299805c74b5e052370974ef5
+    scores/compass/full-lifecycle.yaml: sha256:9cf9c105687b75444bccfa7f06ec140eb8c77643ec87dace0ba842c7c5ae0841
+    scores/compass/lifecycle-integration.yaml: sha256:f2a87c9140903e2d2a834e1494702e1ce4fbfe73f673643201efa52e7c7e7fcf
+    scores/compass/targeted-work.yaml: sha256:8d2d7582749ccc065228a29f6431163438a839f523c51b8b8d4191d0f6a828f6
     seeds/compass/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/compass/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/compass/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -356,9 +356,9 @@ agents:
     targeted_work: scores/dash/targeted-work.yaml
     lifecycle_integration: scores/dash/lifecycle-integration.yaml
   asset_hashes:
-    scores/dash/full-lifecycle.yaml: sha256:8eef7d917db7c3c41bf67df7d7f4421d10eb0e49e84f8c2b3224008cee839d1f
-    scores/dash/lifecycle-integration.yaml: sha256:14e49d356b176507a18289e62eb413a1a549c0a1e784be3fa74aa688c8be2e8f
-    scores/dash/targeted-work.yaml: sha256:762190929a8f95b3f3e4c29a537e4b62f4f864a610dd576d8e6b50fd2196fd4a
+    scores/dash/full-lifecycle.yaml: sha256:6e478cc0598a40d5e4dd3541288cb6b9c298c75c36f39cac81c83f85f19348cf
+    scores/dash/lifecycle-integration.yaml: sha256:7992251882513b9b213c5bde8767de4dcb2fc069f9610c1e4b42fcd6ed9765a2
+    scores/dash/targeted-work.yaml: sha256:f03f2328e0f4da4b6e8925db1fc4dd4971aeb25b43e2543e96ff87d2487c465d
     seeds/dash/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/dash/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/dash/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -374,9 +374,9 @@ agents:
     targeted_work: scores/newcomer/targeted-work.yaml
     lifecycle_integration: scores/newcomer/lifecycle-integration.yaml
   asset_hashes:
-    scores/newcomer/full-lifecycle.yaml: sha256:834edc6c6bc8ddfcea6c1cfde7f0c3495074bb25b772e8ff12207c7ede7a69aa
-    scores/newcomer/lifecycle-integration.yaml: sha256:84cd0d49859a371a6b7d8e815645b852519d0e9763746363316e77169051bc1e
-    scores/newcomer/targeted-work.yaml: sha256:47630ba68d9e412c1a257badb9fc36d44b2afcd0a440366a0a0fde2786973ed5
+    scores/newcomer/full-lifecycle.yaml: sha256:4b8bc50fb1522273584542e16c80b74ea5f5cc99740ab659168d43bd714e3cfc
+    scores/newcomer/lifecycle-integration.yaml: sha256:39888e5a76f4a40a3927cb96f44d98d24844a886b6043db178e50c45b12e6f24
+    scores/newcomer/targeted-work.yaml: sha256:4a2614a7f38d8611a0c307daf4a85a52c73d63088ee178eb3a5d2aa27f6a9992
     seeds/newcomer/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/newcomer/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/newcomer/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -392,9 +392,9 @@ agents:
     targeted_work: scores/guide/targeted-work.yaml
     lifecycle_integration: scores/guide/lifecycle-integration.yaml
   asset_hashes:
-    scores/guide/full-lifecycle.yaml: sha256:669b5836794242ccbaba833edbaffa16e9de8636d8f268a7fdb734414ee19c45
-    scores/guide/lifecycle-integration.yaml: sha256:3c4ae5d4585926ed26d891e122c4c8550a015252cbc3ddb39bdc47ec334a0d8b
-    scores/guide/targeted-work.yaml: sha256:831dcc4f294d12ccb57d55ad37922647405dbe5fb9466c15a53fcf8303dbe694
+    scores/guide/full-lifecycle.yaml: sha256:5c350b50d9bd7d679a3317738b27a7578f03fa48970ca03fbaa7ef7ca1bbfe92
+    scores/guide/lifecycle-integration.yaml: sha256:1e240aea704da2cbebf3e1cff5309ab9810349cf8c73c95571a0cb820b0b6979
+    scores/guide/targeted-work.yaml: sha256:18cc7e9f9f47a11b27f75c649bea5fda24912c7f9f4114b3720eae2ae7219cff
     seeds/guide/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/guide/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/guide/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -410,9 +410,9 @@ agents:
     targeted_work: scores/scribe/targeted-work.yaml
     lifecycle_integration: scores/scribe/lifecycle-integration.yaml
   asset_hashes:
-    scores/scribe/full-lifecycle.yaml: sha256:b5d532e22a79bbfe3e90d3195f4e3020708d9bb6321c3f806e80cd36e13f8d2e
-    scores/scribe/lifecycle-integration.yaml: sha256:876b1b1a596bccec357c33b8ef42c333637a587e88c22b87d96ed53035da65e6
-    scores/scribe/targeted-work.yaml: sha256:6bdd33dee9a83fd982d1b4f41ad38939a9206bd2cd9d909bf2e43c8589cde62c
+    scores/scribe/full-lifecycle.yaml: sha256:eb4d3b691b2182ee3d6ca5be96a891cea735bd1e2bf967fbd8ad11848620ea52
+    scores/scribe/lifecycle-integration.yaml: sha256:b52ddf0898ba7593dfab6540a2b593d173361685a556c4fcc5ae08e6ffa3abec
+    scores/scribe/targeted-work.yaml: sha256:be8b316591600689188c91e87c1eba029268758da328ab265b9a1b819fc81daa
     seeds/scribe/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/scribe/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/scribe/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -428,9 +428,9 @@ agents:
     targeted_work: scores/lens/targeted-work.yaml
     lifecycle_integration: scores/lens/lifecycle-integration.yaml
   asset_hashes:
-    scores/lens/full-lifecycle.yaml: sha256:ccf9eec39de584c6833e55afc016dd20ade9576ba7c2e3909fe7f76d256cecc3
-    scores/lens/lifecycle-integration.yaml: sha256:207edcceadf3bcaf0d12a0e9bba873678a6ca910763a3206a1e9788035d60a54
-    scores/lens/targeted-work.yaml: sha256:09ed9c5d7c5365ff9ebc1963342c0096f6609c24375c908d57a60206d5479e5a
+    scores/lens/full-lifecycle.yaml: sha256:9bc6b998734ffa3efa816a7354fbfbd51cd15080c500a9432dcb2e23b6d9b0ad
+    scores/lens/lifecycle-integration.yaml: sha256:64004902a7cc1d772bfe27cb3c9f2f351ad59e6c36143251dd0d37c14a07b428
+    scores/lens/targeted-work.yaml: sha256:bf7b6ca1849203924ce6c1cdfcc57b604312aa5118a775d7486ba0df2e75c1a7
     seeds/lens/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/lens/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/lens/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -446,9 +446,9 @@ agents:
     targeted_work: scores/forge/targeted-work.yaml
     lifecycle_integration: scores/forge/lifecycle-integration.yaml
   asset_hashes:
-    scores/forge/full-lifecycle.yaml: sha256:1f5e18385e0908f2a5be3445cb362338f1d7e2e2004546d23995bb68e84e4e5d
-    scores/forge/lifecycle-integration.yaml: sha256:59f740b8e9d6ba5630ac0d21debf40baf00fc039889be5c862b6f4cfabae15db
-    scores/forge/targeted-work.yaml: sha256:60a769d1c52e9cd194b8d6982207c8ea17b44236f0c62291c6b7af74146d3227
+    scores/forge/full-lifecycle.yaml: sha256:4a09ee3868745ef685f3e44b9e16283a12c3b5e25228830f6ac480b89cf40701
+    scores/forge/lifecycle-integration.yaml: sha256:73a7b1fc645eb54f49bda079fe2e840ffac33d38e2541d7e7c879e550d495cb7
+    scores/forge/targeted-work.yaml: sha256:aeb176f99079d17e82ffd91430a0bde292c56fa297cdd6866182f30a4aef8f5c
     seeds/forge/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/forge/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/forge/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -464,9 +464,9 @@ agents:
     targeted_work: scores/spark/targeted-work.yaml
     lifecycle_integration: scores/spark/lifecycle-integration.yaml
   asset_hashes:
-    scores/spark/full-lifecycle.yaml: sha256:5b3e33a9315c5a52c322e436430f6345807f6ecbfb9b02be3dc2df802cbfc587
-    scores/spark/lifecycle-integration.yaml: sha256:93b6284d3f77b697bee6cac3d25bd43e3a1e6caf5b41e77962d8609765541ca5
-    scores/spark/targeted-work.yaml: sha256:314217f9539c53f743bfdf24173cdb1ef5ee4bc6f67835c922c963d3444dc599
+    scores/spark/full-lifecycle.yaml: sha256:fd1d4694e7358310b7f12ac06e2d76e9568d7230130cc0134c29d289a83e8e69
+    scores/spark/lifecycle-integration.yaml: sha256:6415c8198eb7b008d778ae530b34a6fd492f99168c081abb9ff0cd16b628f9f4
+    scores/spark/targeted-work.yaml: sha256:204383f2ce86622481b2747871a3e5dbb9074ef950e27b84218cadad457790ea
     seeds/spark/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/spark/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/spark/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -482,9 +482,9 @@ agents:
     targeted_work: scores/maverick/targeted-work.yaml
     lifecycle_integration: scores/maverick/lifecycle-integration.yaml
   asset_hashes:
-    scores/maverick/full-lifecycle.yaml: sha256:a70546508daecaa4c8672737f5598d851c87ed96e926aa3197bedfcb568cc3ce
-    scores/maverick/lifecycle-integration.yaml: sha256:d73d29ccfbe7f943c7f993d0c2bc72186d3f562f44fad1695115b1c749f342f1
-    scores/maverick/targeted-work.yaml: sha256:ead6fd2e95838c74c1a265ff85eabf0fda1c7cadc648ef1253cda11b62280bba
+    scores/maverick/full-lifecycle.yaml: sha256:09d588d55d905518033fbe61d0891682a77905d61f8f75b886da237d175f200f
+    scores/maverick/lifecycle-integration.yaml: sha256:d3af757f84a26ac92d17bb0e5cb9a2562dfa56be01be09708639ceebcbbfb3b4
+    scores/maverick/targeted-work.yaml: sha256:e342772091584767d2127a851c60df0d7afe1ee57a008bde17f1dddb8f00680c
     seeds/maverick/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/maverick/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/maverick/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -500,9 +500,9 @@ agents:
     targeted_work: scores/harper/targeted-work.yaml
     lifecycle_integration: scores/harper/lifecycle-integration.yaml
   asset_hashes:
-    scores/harper/full-lifecycle.yaml: sha256:a67b96cc22212b9900a3de4305e4d5fe6627b1895cc1f77d59ddf5a41dcd75de
-    scores/harper/lifecycle-integration.yaml: sha256:26b764613e8b7b12b945370d8d5f6afc4ab9f81ed5d93f807eec7b9096c49a31
-    scores/harper/targeted-work.yaml: sha256:ae378ac217d8f3a782095d41fa3118173d94b16e3b4b7a6879ec5874a23d174e
+    scores/harper/full-lifecycle.yaml: sha256:f318808d8c1be20010eb89f82bbbc03b2cabe93fd9f72eed81b76db9ba6481c8
+    scores/harper/lifecycle-integration.yaml: sha256:c74b4c953d314fb1414dbdd92198074ca64ef1571bf5835caaaca99538dd95c1
+    scores/harper/targeted-work.yaml: sha256:8ea51bfdfe6501c826052a5806c66716de716219f03cd02e5dde7dd7f3f0f19f
     seeds/harper/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/harper/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/harper/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -518,9 +518,9 @@ agents:
     targeted_work: scores/journey/targeted-work.yaml
     lifecycle_integration: scores/journey/lifecycle-integration.yaml
   asset_hashes:
-    scores/journey/full-lifecycle.yaml: sha256:8ec1fd6a78ad438b9e7d062877e28e671ead19625b9f66fe5351d9d8158d6c9e
-    scores/journey/lifecycle-integration.yaml: sha256:a4c45f6028a0b59a83778dc8ad6b9113022386182aec94ca53657a56919a47b9
-    scores/journey/targeted-work.yaml: sha256:0cab0c77743395b40e14be24043b7f17a4b2182ce11730c2d1f06d3cb9f25832
+    scores/journey/full-lifecycle.yaml: sha256:335d240face3e31f1726136a569a122572a021e9f8ea9534f1675582c5fae965
+    scores/journey/lifecycle-integration.yaml: sha256:6faf61f803ca461c7a34f25f717e95372fee00dc1ec5106a1dde4da2bf5e1e84
+    scores/journey/targeted-work.yaml: sha256:c31293fd4dba364a4ffb7dfd3b024330de0485da3dc67e6a14679056e6eebca6
     seeds/journey/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/journey/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/journey/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -536,9 +536,9 @@ agents:
     targeted_work: scores/ember/targeted-work.yaml
     lifecycle_integration: scores/ember/lifecycle-integration.yaml
   asset_hashes:
-    scores/ember/full-lifecycle.yaml: sha256:02ee56dcdd460deb598ccf668e0e25f311d1ed6928b64bd5e2620a57959241ea
-    scores/ember/lifecycle-integration.yaml: sha256:2d45b418ac1d02279b9570a4646bf321fdf299b899002f43f145d47627b076e0
-    scores/ember/targeted-work.yaml: sha256:098ccecc175bc65509efab358806d8ded586c6e807d07befbf66827813b0d2a2
+    scores/ember/full-lifecycle.yaml: sha256:52ff52c0a7903be1133d9500a0543b5bf91afc89e03c334eed8fcb1dffecd325
+    scores/ember/lifecycle-integration.yaml: sha256:2841c31e8cd916493b0856078e545285b85aa04570a34d4d56cafacefbd34950
+    scores/ember/targeted-work.yaml: sha256:f9ec37c2f676f7af37f4728ae74cc788d57114982d9d718ae056c2146fff8f55
     seeds/ember/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/ember/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/ember/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -554,9 +554,9 @@ agents:
     targeted_work: scores/bedrock/targeted-work.yaml
     lifecycle_integration: scores/bedrock/lifecycle-integration.yaml
   asset_hashes:
-    scores/bedrock/full-lifecycle.yaml: sha256:ea33a6e1e4b2a8d8503513b2c8d9cdf05a2e9f643b6040780642c41d75003493
-    scores/bedrock/lifecycle-integration.yaml: sha256:879ad14b4117e4b587992457276a2aab555528d7f12693ea156e14154b342d44
-    scores/bedrock/targeted-work.yaml: sha256:6c71bd952aab66b19acc52557a380d6509b4d0f6cf6665fc94facc560ab2205a
+    scores/bedrock/full-lifecycle.yaml: sha256:03b5d7d3e9734520aacaa671639d0db2a678b7700d5cb73ca39838f03981fe14
+    scores/bedrock/lifecycle-integration.yaml: sha256:a03b847692457297b1c7388029c1269fe8e73e3188b5bdf5af4879f3078eebf6
+    scores/bedrock/targeted-work.yaml: sha256:63d593da83c7a069f281fafcee3fe393f3946a7303c1c2d43f30f0d4594b9ae1
     seeds/bedrock/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/bedrock/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/bedrock/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -572,9 +572,9 @@ agents:
     targeted_work: scores/ghost/targeted-work.yaml
     lifecycle_integration: scores/ghost/lifecycle-integration.yaml
   asset_hashes:
-    scores/ghost/full-lifecycle.yaml: sha256:20d67228df7c6016ea91f5ae4a9a38d78251dcf91e648110b81a4afff5e4386c
-    scores/ghost/lifecycle-integration.yaml: sha256:4017652b3c1b9880fc9b930691a26e449d9a9e5a4edd62ab878ebed64b5b784c
-    scores/ghost/targeted-work.yaml: sha256:a4eda40c1c153c07b7f87f979c3956d4cc09720b10fea59f8c218c6bc765e13a
+    scores/ghost/full-lifecycle.yaml: sha256:6c055c3b6366c060756491c7f3df416ec3df15549a0c2d7a647c5e2db89e151a
+    scores/ghost/lifecycle-integration.yaml: sha256:92b062ebd7148d92feb93b12dcbe524910e35a8dcce74a6f63f450d700c869fb
+    scores/ghost/targeted-work.yaml: sha256:dcbb7885738d6fc54e13e42386041d6c8716b570f3d2cbd957477d4775c605e6
     seeds/ghost/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/ghost/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/ghost/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c
@@ -590,9 +590,9 @@ agents:
     targeted_work: scores/keystone/targeted-work.yaml
     lifecycle_integration: scores/keystone/lifecycle-integration.yaml
   asset_hashes:
-    scores/keystone/full-lifecycle.yaml: sha256:ecaae426eae78f73d95821c6d234eadd9a2f8dab61550394f90a866fe33b0c16
-    scores/keystone/lifecycle-integration.yaml: sha256:b73d17cb321f145f59ce5fcb492f13d91afd9c82e339c6c3011b46dc728a4776
-    scores/keystone/targeted-work.yaml: sha256:72cb722147e9e047a3c7239eb7855363cb10d577484c52a5797b02c2dae442ad
+    scores/keystone/full-lifecycle.yaml: sha256:095365a507313356932af50e438f3962058c63f9afd6ff229a8fde452665ad6d
+    scores/keystone/lifecycle-integration.yaml: sha256:3d98542135f0554d63e92c4e0d27a57820529d9958ea8077a219d0839ba3078e
+    scores/keystone/targeted-work.yaml: sha256:5c4ff9e30f2795faa69b88374d5903a41915098a1d9171024af594704bc92069
     seeds/keystone/cadenzas/personal/active/01-task-board.md: sha256:9d24920e9f13ad0825b10a52c3c1c7dea1a313aed62aa8c219fc023e24d25dd7
     seeds/keystone/cadenzas/personal/active/02-status.md: sha256:49a5b03071a02825b4465bdb4301e440fe9de43aa55e336438500fd7c98da086
     seeds/keystone/cadenzas/personal/active/03-urgent-directives.md: sha256:988b574298f34caed0543fdfcd5003d33448abe550f28cb5422c1140e6dc282c

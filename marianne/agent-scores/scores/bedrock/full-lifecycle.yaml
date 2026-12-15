@@ -137,16 +137,17 @@ sheet:
       - run:
           command: "set -eu\ninspect='{workspace}/cycle-state/bedrock-inspection.md'; aar='{workspace}/cycle-state/bedrock-aar.md';\
             \ out='{workspace}/cycle-state/bedrock-verdict.yaml'\nraw=$(grep -iE '^VERDICT:' \"$inspect\" | head -1 | sed\
-            \ -E 's/^VERDICT:[[:space:]]*//I' | tr '[:lower:]' '[:upper:]' | grep -oE '^(ACCEPT|REWORK|PASS|FAIL|REJECT)'\
-            \ || true)\ncase \"$raw\" in\n  ACCEPT|PASS) verdict=ACCEPT ;;\n  REWORK|FAIL|REJECT) verdict=REWORK ;;\n  *)\
-            \ verdict=UNDETERMINED ;;\nesac\ndelta=$(grep -iE '^DELTA:' \"$aar\" | head -1 | sed -E 's/^DELTA:[[:space:]]*//I'\
-            \ | cut -c1-200 || true)\nif [ \"$verdict\" = ACCEPT ] && [ -n \"$delta\" ] && ! printf '%s' \"$delta\" | grep\
-            \ -qiE '^(none|no delta|n/a|-|nothing)[[:space:].]*$'; then verdict=ACCEPT_WITH_HOLDS; fi\n{\n  printf 'schema_version:\
-            \ 1\\nkind: marianne-cycle-verdict\\n'\n  printf 'agent: bedrock\\n'\n  printf 'verdict: %s\\n' \"$verdict\"\n\
-            \  printf 'inspection_verdict: %s\\n' \"${raw:-MISSING}\"\n  printf 'aar_delta: %s\\n' \"$(printf '%s' \"$delta\"\
-            \ | sed -e \"s/'/''/g\" -e \"s/^/'/\" -e \"s/$/'/\")\"\n  printf 'rule: ACCEPT|PASS->ACCEPT; REWORK|FAIL|REJECT->REWORK;\
-            \ ACCEPT with a non-empty AAR DELTA->ACCEPT_WITH_HOLDS; else UNDETERMINED\\n'\n  printf 'decided_at: %s\\n' \"\
-            $(date -u +%Y-%m-%dT%H:%M:%SZ)\"\n} > \"$out.tmp\" && mv \"$out.tmp\" \"$out\"\necho \"verdict: $verdict\""
+            \ -E 's/^VERDICT:[[:space:]]*//I' | tr '[:lower:]' '[:upper:]' | grep -oE '^(ACCEPT|REWORK|PASS|FAIL|REJECT|BLOCKED)'\
+            \ || true)\ncase \"$raw\" in\n  ACCEPT|PASS) verdict=ACCEPT ;;\n  REWORK|FAIL|REJECT) verdict=REWORK ;;\n  BLOCKED)\
+            \ verdict=BLOCKED ;;\n  *) verdict=UNDETERMINED ;;\nesac\ndelta=$(grep -iE '^DELTA:' \"$aar\" | head -1 | sed\
+            \ -E 's/^DELTA:[[:space:]]*//I' | cut -c1-200 || true)\nif [ \"$verdict\" = ACCEPT ] && [ -n \"$delta\" ] && !\
+            \ printf '%s' \"$delta\" | grep -qiE '^(none|no delta|n/a|-|nothing)[[:space:].]*$'; then verdict=ACCEPT_WITH_HOLDS;\
+            \ fi\n{\n  printf 'schema_version: 1\\nkind: marianne-cycle-verdict\\n'\n  printf 'agent: bedrock\\n'\n  printf\
+            \ 'verdict: %s\\n' \"$verdict\"\n  printf 'inspection_verdict: %s\\n' \"${raw:-MISSING}\"\n  printf 'aar_delta:\
+            \ %s\\n' \"$(printf '%s' \"$delta\" | sed -e \"s/'/''/g\" -e \"s/^/'/\" -e \"s/$/'/\")\"\n  printf 'rule: ACCEPT|PASS->ACCEPT;\
+            \ REWORK|FAIL|REJECT->REWORK; BLOCKED->BLOCKED; ACCEPT with a non-empty AAR DELTA->ACCEPT_WITH_HOLDS; else UNDETERMINED\\\
+            n'\n  printf 'decided_at: %s\\n' \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"\n} > \"$out.tmp\" && mv \"$out.tmp\" \"$out\"\
+            \necho \"verdict: $verdict\""
           timeout_seconds: 30
   per_sheet_instruments:
     1: antigravity
@@ -319,9 +320,16 @@ prompt:
     \ filesystem MCP server\n\n### Skills\n- **voice**: voice\n\nWorkspace: {{ workspace }}\nIdentity dir: {{ agent_identity_dir\
     \ }}\n{% elif stage == 7 %}\n# Phase: inspect (sheet 7 of 12)\n\nYou are {{ agent_name }} — {{ role }}. Focus: {{ focus\
     \ }}.\nVoice: {{ agent_voice }}\n\nObjective: Adversarial review of the cycle's work: find what is wrong, weak, or missing.\
-    \ No politeness.\n\n## Required Output\n- Write `{{ workspace }}/cycle-state/{{ agent_name }}-inspection.md`.\n- Use exact\
-    \ section labels: VERDICT:, EVIDENCE:, FAILURES:, RISKS:, REQUIRED FIXES:.\n- VERDICT: must be ACCEPT, REWORK, PASS, FAIL\
-    \ or REJECT. A PENDING or TBD line is not a verdict: the sheet fails on it, and so does a retry that leaves the file unrewritten.\n\
+    \ No politeness.\n\n## Required Output\n- Write `{{ workspace }}/cycle-state/{{ agent_name }}-inspection.md`.\n- Open\
+    \ the report with the verdict line, alone on its own line, uppercase, no bold, no heading marks, no other text: `VERDICT:\
+    \ PASS`, `VERDICT: REWORK` or `VERDICT: BLOCKED`. Anything else (`ACCEPT`, `PASS WITH ISSUES`, `NOT READY`, a sentence)\
+    \ fails the sheet. Write no other `VERDICT:` line anywhere in the report.\n- Choose the word by who can act next: PASS\
+    \ = acceptable as it stands; REWORK = the same agent can fix it from the findings; BLOCKED = it needs a decision or someone\
+    \ else, including independent verification you cannot do yourself (BLOCKED, with the reason).\n- Put any nuance on the\
+    \ lines after the verdict, not in it, for example `QUALIFIER: bounded to the runtime branch`.\n- Use exact section labels:\
+    \ VERDICT:, EVIDENCE:, FAILURES:, RISKS:, FINDINGS:, REQUIRED FIXES:.\n- FINDINGS: is a bullet list, one `- ` line per\
+    \ finding, or `- none` under PASS. A conductor reads that list to decide what to hand back, so each bullet must stand\
+    \ alone.\n- A PENDING or TBD line is not a verdict: the sheet fails on it, and so does a retry that leaves the file unrewritten.\n\
     - Do not claim completion unless the required artifact exists.\n- Never leave a section at PENDING, TBD, TODO or IN PROGRESS:\
     \ a skeleton written at the start must be completed before the sheet ends, or the sheet fails.\n- Ground claims in file\
     \ paths, command output, or observed workspace state.\n- Make probe clones, mutant trees and worktrees under `$MARIANNE_SCRATCH`\
@@ -624,35 +632,37 @@ validations:
   command: "WORKSPACE=\"{workspace}\" AGENT_DIR=~/.marianne/agents/bedrock AGENT='bedrock' PHASE='recon' ARTIFACT=\"{workspace}/cycle-state/bedrock-recon.md\"\
     \ ARTIFACT_REL='cycle-state/bedrock-recon.md' python - <<'PY'\nimport os\nimport re\nimport sys\nfrom pathlib import Path\n\
     \nworkspace = Path(os.environ[\"WORKSPACE\"])\nagent_dir = Path(os.environ[\"AGENT_DIR\"]).expanduser()\nagent = os.environ[\"\
-    AGENT\"].lower()\nphase = os.environ[\"PHASE\"].lower()\nartifact = Path(os.environ[\"ARTIFACT\"])\nartifact_rel = os.environ[\"\
-    ARTIFACT_REL\"]\nartifact_name = Path(artifact_rel).name\n\ncadenza = agent_dir / \"cadenzas\" / \"personal\" / \"active\"\
-    \ntask_board = cadenza / \"01-task-board.md\"\nstatus_board = cadenza / \"02-status.md\"\ndirectives = cadenza / \"03-urgent-directives.md\"\
-    \nhandoffs = cadenza / \"04-handoffs.md\"\nartifact_text = artifact.read_text(errors=\"replace\") if artifact.exists()\
-    \ else \"\"\n\nmarker = \"COORDINATION UPDATE BLOCKED:\"\n\ndef blocked_for(filename: str) -> bool:\n    return marker\
-    \ in artifact_text and filename in artifact_text\n\ndef rows(path: Path) -> list[list[str]]:\n    if not path.exists():\n\
-    \        return []\n    parsed: list[list[str]] = []\n    for line in path.read_text(errors=\"replace\").splitlines():\n\
-    \        stripped = line.strip()\n        if not stripped.startswith(\"|\") or not stripped.endswith(\"|\"):\n       \
-    \     continue\n        cells = [cell.strip().strip(\"`\") for cell in stripped.strip(\"|\").split(\"|\")]\n        if\
-    \ not cells or cells[0].lower() in {\"id\", \"agent\", \"---\"}:\n            continue\n        if all(set(cell) <= {\"\
-    -\"} for cell in cells if cell):\n            continue\n        parsed.append(cells)\n    return parsed\n\ndef task_id_errors()\
-    \ -> list[str]:\n    errors: list[str] = []\n    seen: dict[str, int] = {}\n    for cells in rows(task_board):\n     \
-    \   if not cells:\n            continue\n        row_id = cells[0]\n        if not row_id or \"{\" in row_id or \"}\"\
-    \ in row_id:\n            continue\n        seen[row_id] = seen.get(row_id, 0) + 1\n        if re.fullmatch(r\"(?:[A-Z]+-)?\\\
+    AGENT\"].lower()\nphase = os.environ[\"PHASE\"].lower()\nartifact = Path(os.environ[\"ARTIFACT\"])\nartifact_pattern =\
+    \ re.compile(\n    rf\"(?<![\\w./~-]){re.escape(str(artifact))}(?!(?:[\\w/~-]|\\.\\w))\"\n)\n\ncadenza = agent_dir / \"\
+    cadenzas\" / \"personal\" / \"active\"\ntask_board = cadenza / \"01-task-board.md\"\nstatus_board = cadenza / \"02-status.md\"\
+    \ndirectives = cadenza / \"03-urgent-directives.md\"\nhandoffs = cadenza / \"04-handoffs.md\"\nartifact_text = artifact.read_text(errors=\"\
+    replace\") if artifact.exists() else \"\"\n\nmarker = \"COORDINATION UPDATE BLOCKED:\"\n\ndef blocked_for(filename: str)\
+    \ -> bool:\n    return marker in artifact_text and filename in artifact_text\n\ndef rows(path: Path) -> list[list[str]]:\n\
+    \    if not path.exists():\n        return []\n    parsed: list[list[str]] = []\n    for line in path.read_text(errors=\"\
+    replace\").splitlines():\n        stripped = line.strip()\n        if not stripped.startswith(\"|\") or not stripped.endswith(\"\
+    |\"):\n            continue\n        cells = [cell.strip().strip(\"`\") for cell in stripped.strip(\"|\").split(\"|\"\
+    )]\n        if not cells or cells[0].lower() in {\"id\", \"agent\", \"---\"}:\n            continue\n        if all(set(cell)\
+    \ <= {\"-\"} for cell in cells if cell):\n            continue\n        parsed.append(cells)\n    return parsed\n\ndef\
+    \ task_id_errors() -> list[str]:\n    errors: list[str] = []\n    seen: dict[str, int] = {}\n    for cells in rows(task_board):\n\
+    \        if not cells:\n            continue\n        row_id = cells[0]\n        if not row_id or \"{\" in row_id or \"\
+    }\" in row_id:\n            continue\n        seen[row_id] = seen.get(row_id, 0) + 1\n        if re.fullmatch(r\"(?:[A-Z]+-)?\\\
     d+\", row_id):\n            errors.append(\n                f\"01-task-board.md uses global numeric cadenza id {row_id!r};\
     \ \"\n                \"use an owner-scoped id such as agent-T-001\"\n            )\n    for row_id, count in seen.items():\n\
     \        if count > 1:\n            errors.append(\n                f\"01-task-board.md repeats concrete cadenza id {row_id!r}\
-    \ {count} times\"\n            )\n    return errors\n\ntask_ok = False\nfor cells in rows(task_board):\n    lowered =\
-    \ [cell.lower() for cell in cells]\n    owner_ok = agent in lowered\n    state_ok = any(cell == \"done\" or cell.startswith(\"\
-    done \") for cell in lowered)\n    evidence_ok = any(\n        artifact_rel in cell or artifact_name in cell\n       \
-    \ for cell in cells\n    )\n    if owner_ok and state_ok and evidence_ok:\n        task_ok = True\n        break\n\nstatus_text\
-    \ = status_board.read_text(errors=\"replace\") if status_board.exists() else \"\"\nstatus_folded = status_text.lower()\n\
-    status_ok = agent in status_folded and phase in status_folded and (\n    artifact_rel in status_text or artifact_name\
-    \ in status_text\n)\n\nrequired_files = [task_board, status_board, directives, handoffs]\nerrors = [\n    f\"missing canonical\
-    \ active cadenza file {path.name}\"\n    for path in required_files\n    if not path.is_file()\n]\nerrors.extend(task_id_errors())\n\
-    if not task_ok and not blocked_for(\"01-task-board.md\"):\n    errors.append(\n        f\"missing done task-board row\
-    \ for {agent} {phase} with evidence {artifact_rel}\"\n    )\nif not status_ok and not blocked_for(\"02-status.md\"):\n\
-    \    errors.append(\n        f\"02-status.md does not bind {agent} {phase} to evidence {artifact_rel}\"\n    )\n\nif errors:\n\
-    \    print(\"; \".join(errors), file=sys.stderr)\n    sys.exit(1)\nPY"
+    \ {count} times\"\n            )\n    return errors\n\ndef evidence_binds_here(text: str) -> bool:\n    # Both the task-board\
+    \ cell and 02-status.md must name THIS run's concrete\n    # artifact path on disk (GH #633), never a relative path or\
+    \ a prior\n    # engagement's workspace path.\n    if not artifact.is_file():\n        return False\n    return bool(artifact_pattern.search(text))\n\
+    \ntask_ok = False\nfor cells in rows(task_board):\n    lowered = [cell.lower() for cell in cells]\n    owner_ok = agent\
+    \ in lowered\n    state_ok = any(cell == \"done\" or cell.startswith(\"done \") for cell in lowered)\n    evidence_ok\
+    \ = any(evidence_binds_here(cell) for cell in cells)\n    if owner_ok and state_ok and evidence_ok:\n        task_ok =\
+    \ True\n        break\n\nstatus_text = status_board.read_text(errors=\"replace\") if status_board.exists() else \"\"\n\
+    status_folded = status_text.lower()\nstatus_ok = (\n    agent in status_folded\n    and phase in status_folded\n    and\
+    \ evidence_binds_here(status_text)\n)\n\nrequired_files = [task_board, status_board, directives, handoffs]\nerrors = [\n\
+    \    f\"missing canonical active cadenza file {path.name}\"\n    for path in required_files\n    if not path.is_file()\n\
+    ]\nerrors.extend(task_id_errors())\nif not task_ok and not blocked_for(\"01-task-board.md\"):\n    errors.append(\n  \
+    \      f\"missing done task-board row for {agent} {phase} with evidence {artifact}\"\n    )\nif not status_ok and not\
+    \ blocked_for(\"02-status.md\"):\n    errors.append(\n        f\"02-status.md does not bind {agent} {phase} to evidence\
+    \ {artifact}\"\n    )\n\nif errors:\n    print(\"; \".join(errors), file=sys.stderr)\n    sys.exit(1)\nPY"
   condition: stage == 1
   description: Cadenza completion state for bedrock recon
   timeout_seconds: 10
@@ -671,7 +681,7 @@ validations:
     \    return None\n\nnum = (\n    r\"\\d+|(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|\"\n    r\"eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|\"\
     \n    r\"eighteen|nineteen|twenty|thirty|forty|fifty|sixty)\"\n    r\"(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\"\
     \n)\nclaim_patterns = [\n    re.compile(rf\"\\b(?P<num>{num})\\s+(?:agent\\s+scores?|scored\\s+agents?|agent\\s+score\\\
-    s+files?)\\b\"),\n    re.compile(rf\"\\b(?:agent\\s+scores?|scored\\s+agents?|agent\\s+score\\s+files?)\\D{0,24}(?P<num>{num})\\\
+    s+files?)\\b\"),\n    re.compile(rf\"\\b(?:agent\\s+scores?|scored\\s+agents?|agent\\s+score\\s+files?)\\D{{0,24}}(?P<num>{num})\\\
     b\"),\n]\nbad: list[tuple[str, int]] = []\nfor pattern in claim_patterns:\n    for match in pattern.finditer(text):\n\
     \        parsed = parse_count(match.group(\"num\"))\n        if parsed is not None and parsed != actual:\n           \
     \ bad.append((match.group(0), parsed))\n\nif bad:\n    print(\n        f\"fleet score count claim(s) disagree with disk\
@@ -723,35 +733,37 @@ validations:
   command: "WORKSPACE=\"{workspace}\" AGENT_DIR=~/.marianne/agents/bedrock AGENT='bedrock' PHASE='plan' ARTIFACT=\"{workspace}/cycle-state/bedrock-plan.md\"\
     \ ARTIFACT_REL='cycle-state/bedrock-plan.md' python - <<'PY'\nimport os\nimport re\nimport sys\nfrom pathlib import Path\n\
     \nworkspace = Path(os.environ[\"WORKSPACE\"])\nagent_dir = Path(os.environ[\"AGENT_DIR\"]).expanduser()\nagent = os.environ[\"\
-    AGENT\"].lower()\nphase = os.environ[\"PHASE\"].lower()\nartifact = Path(os.environ[\"ARTIFACT\"])\nartifact_rel = os.environ[\"\
-    ARTIFACT_REL\"]\nartifact_name = Path(artifact_rel).name\n\ncadenza = agent_dir / \"cadenzas\" / \"personal\" / \"active\"\
-    \ntask_board = cadenza / \"01-task-board.md\"\nstatus_board = cadenza / \"02-status.md\"\ndirectives = cadenza / \"03-urgent-directives.md\"\
-    \nhandoffs = cadenza / \"04-handoffs.md\"\nartifact_text = artifact.read_text(errors=\"replace\") if artifact.exists()\
-    \ else \"\"\n\nmarker = \"COORDINATION UPDATE BLOCKED:\"\n\ndef blocked_for(filename: str) -> bool:\n    return marker\
-    \ in artifact_text and filename in artifact_text\n\ndef rows(path: Path) -> list[list[str]]:\n    if not path.exists():\n\
-    \        return []\n    parsed: list[list[str]] = []\n    for line in path.read_text(errors=\"replace\").splitlines():\n\
-    \        stripped = line.strip()\n        if not stripped.startswith(\"|\") or not stripped.endswith(\"|\"):\n       \
-    \     continue\n        cells = [cell.strip().strip(\"`\") for cell in stripped.strip(\"|\").split(\"|\")]\n        if\
-    \ not cells or cells[0].lower() in {\"id\", \"agent\", \"---\"}:\n            continue\n        if all(set(cell) <= {\"\
-    -\"} for cell in cells if cell):\n            continue\n        parsed.append(cells)\n    return parsed\n\ndef task_id_errors()\
-    \ -> list[str]:\n    errors: list[str] = []\n    seen: dict[str, int] = {}\n    for cells in rows(task_board):\n     \
-    \   if not cells:\n            continue\n        row_id = cells[0]\n        if not row_id or \"{\" in row_id or \"}\"\
-    \ in row_id:\n            continue\n        seen[row_id] = seen.get(row_id, 0) + 1\n        if re.fullmatch(r\"(?:[A-Z]+-)?\\\
+    AGENT\"].lower()\nphase = os.environ[\"PHASE\"].lower()\nartifact = Path(os.environ[\"ARTIFACT\"])\nartifact_pattern =\
+    \ re.compile(\n    rf\"(?<![\\w./~-]){re.escape(str(artifact))}(?!(?:[\\w/~-]|\\.\\w))\"\n)\n\ncadenza = agent_dir / \"\
+    cadenzas\" / \"personal\" / \"active\"\ntask_board = cadenza / \"01-task-board.md\"\nstatus_board = cadenza / \"02-status.md\"\
+    \ndirectives = cadenza / \"03-urgent-directives.md\"\nhandoffs = cadenza / \"04-handoffs.md\"\nartifact_text = artifact.read_text(errors=\"\
+    replace\") if artifact.exists() else \"\"\n\nmarker = \"COORDINATION UPDATE BLOCKED:\"\n\ndef blocked_for(filename: str)\
+    \ -> bool:\n    return marker in artifact_text and filename in artifact_text\n\ndef rows(path: Path) -> list[list[str]]:\n\
+    \    if not path.exists():\n        return []\n    parsed: list[list[str]] = []\n    for line in path.read_text(errors=\"\
+    replace\").splitlines():\n        stripped = line.strip()\n        if not stripped.startswith(\"|\") or not stripped.endswith(\"\
+    |\"):\n            continue\n        cells = [cell.strip().strip(\"`\") for cell in stripped.strip(\"|\").split(\"|\"\
+    )]\n        if not cells or cells[0].lower() in {\"id\", \"agent\", \"---\"}:\n            continue\n        if all(set(cell)\
+    \ <= {\"-\"} for cell in cells if cell):\n            continue\n        parsed.append(cells)\n    return parsed\n\ndef\
+    \ task_id_errors() -> list[str]:\n    errors: list[str] = []\n    seen: dict[str, int] = {}\n    for cells in rows(task_board):\n\
+    \        if not cells:\n            continue\n        row_id = cells[0]\n        if not row_id or \"{\" in row_id or \"\
+    }\" in row_id:\n            continue\n        seen[row_id] = seen.get(row_id, 0) + 1\n        if re.fullmatch(r\"(?:[A-Z]+-)?\\\
     d+\", row_id):\n            errors.append(\n                f\"01-task-board.md uses global numeric cadenza id {row_id!r};\
     \ \"\n                \"use an owner-scoped id such as agent-T-001\"\n            )\n    for row_id, count in seen.items():\n\
     \        if count > 1:\n            errors.append(\n                f\"01-task-board.md repeats concrete cadenza id {row_id!r}\
-    \ {count} times\"\n            )\n    return errors\n\ntask_ok = False\nfor cells in rows(task_board):\n    lowered =\
-    \ [cell.lower() for cell in cells]\n    owner_ok = agent in lowered\n    state_ok = any(cell == \"done\" or cell.startswith(\"\
-    done \") for cell in lowered)\n    evidence_ok = any(\n        artifact_rel in cell or artifact_name in cell\n       \
-    \ for cell in cells\n    )\n    if owner_ok and state_ok and evidence_ok:\n        task_ok = True\n        break\n\nstatus_text\
-    \ = status_board.read_text(errors=\"replace\") if status_board.exists() else \"\"\nstatus_folded = status_text.lower()\n\
-    status_ok = agent in status_folded and phase in status_folded and (\n    artifact_rel in status_text or artifact_name\
-    \ in status_text\n)\n\nrequired_files = [task_board, status_board, directives, handoffs]\nerrors = [\n    f\"missing canonical\
-    \ active cadenza file {path.name}\"\n    for path in required_files\n    if not path.is_file()\n]\nerrors.extend(task_id_errors())\n\
-    if not task_ok and not blocked_for(\"01-task-board.md\"):\n    errors.append(\n        f\"missing done task-board row\
-    \ for {agent} {phase} with evidence {artifact_rel}\"\n    )\nif not status_ok and not blocked_for(\"02-status.md\"):\n\
-    \    errors.append(\n        f\"02-status.md does not bind {agent} {phase} to evidence {artifact_rel}\"\n    )\n\nif errors:\n\
-    \    print(\"; \".join(errors), file=sys.stderr)\n    sys.exit(1)\nPY"
+    \ {count} times\"\n            )\n    return errors\n\ndef evidence_binds_here(text: str) -> bool:\n    # Both the task-board\
+    \ cell and 02-status.md must name THIS run's concrete\n    # artifact path on disk (GH #633), never a relative path or\
+    \ a prior\n    # engagement's workspace path.\n    if not artifact.is_file():\n        return False\n    return bool(artifact_pattern.search(text))\n\
+    \ntask_ok = False\nfor cells in rows(task_board):\n    lowered = [cell.lower() for cell in cells]\n    owner_ok = agent\
+    \ in lowered\n    state_ok = any(cell == \"done\" or cell.startswith(\"done \") for cell in lowered)\n    evidence_ok\
+    \ = any(evidence_binds_here(cell) for cell in cells)\n    if owner_ok and state_ok and evidence_ok:\n        task_ok =\
+    \ True\n        break\n\nstatus_text = status_board.read_text(errors=\"replace\") if status_board.exists() else \"\"\n\
+    status_folded = status_text.lower()\nstatus_ok = (\n    agent in status_folded\n    and phase in status_folded\n    and\
+    \ evidence_binds_here(status_text)\n)\n\nrequired_files = [task_board, status_board, directives, handoffs]\nerrors = [\n\
+    \    f\"missing canonical active cadenza file {path.name}\"\n    for path in required_files\n    if not path.is_file()\n\
+    ]\nerrors.extend(task_id_errors())\nif not task_ok and not blocked_for(\"01-task-board.md\"):\n    errors.append(\n  \
+    \      f\"missing done task-board row for {agent} {phase} with evidence {artifact}\"\n    )\nif not status_ok and not\
+    \ blocked_for(\"02-status.md\"):\n    errors.append(\n        f\"02-status.md does not bind {agent} {phase} to evidence\
+    \ {artifact}\"\n    )\n\nif errors:\n    print(\"; \".join(errors), file=sys.stderr)\n    sys.exit(1)\nPY"
   condition: stage == 2
   description: Cadenza completion state for bedrock plan
   timeout_seconds: 10
@@ -798,35 +810,37 @@ validations:
   command: "WORKSPACE=\"{workspace}\" AGENT_DIR=~/.marianne/agents/bedrock AGENT='bedrock' PHASE='work' ARTIFACT=\"{workspace}/cycle-state/bedrock-work.md\"\
     \ ARTIFACT_REL='cycle-state/bedrock-work.md' python - <<'PY'\nimport os\nimport re\nimport sys\nfrom pathlib import Path\n\
     \nworkspace = Path(os.environ[\"WORKSPACE\"])\nagent_dir = Path(os.environ[\"AGENT_DIR\"]).expanduser()\nagent = os.environ[\"\
-    AGENT\"].lower()\nphase = os.environ[\"PHASE\"].lower()\nartifact = Path(os.environ[\"ARTIFACT\"])\nartifact_rel = os.environ[\"\
-    ARTIFACT_REL\"]\nartifact_name = Path(artifact_rel).name\n\ncadenza = agent_dir / \"cadenzas\" / \"personal\" / \"active\"\
-    \ntask_board = cadenza / \"01-task-board.md\"\nstatus_board = cadenza / \"02-status.md\"\ndirectives = cadenza / \"03-urgent-directives.md\"\
-    \nhandoffs = cadenza / \"04-handoffs.md\"\nartifact_text = artifact.read_text(errors=\"replace\") if artifact.exists()\
-    \ else \"\"\n\nmarker = \"COORDINATION UPDATE BLOCKED:\"\n\ndef blocked_for(filename: str) -> bool:\n    return marker\
-    \ in artifact_text and filename in artifact_text\n\ndef rows(path: Path) -> list[list[str]]:\n    if not path.exists():\n\
-    \        return []\n    parsed: list[list[str]] = []\n    for line in path.read_text(errors=\"replace\").splitlines():\n\
-    \        stripped = line.strip()\n        if not stripped.startswith(\"|\") or not stripped.endswith(\"|\"):\n       \
-    \     continue\n        cells = [cell.strip().strip(\"`\") for cell in stripped.strip(\"|\").split(\"|\")]\n        if\
-    \ not cells or cells[0].lower() in {\"id\", \"agent\", \"---\"}:\n            continue\n        if all(set(cell) <= {\"\
-    -\"} for cell in cells if cell):\n            continue\n        parsed.append(cells)\n    return parsed\n\ndef task_id_errors()\
-    \ -> list[str]:\n    errors: list[str] = []\n    seen: dict[str, int] = {}\n    for cells in rows(task_board):\n     \
-    \   if not cells:\n            continue\n        row_id = cells[0]\n        if not row_id or \"{\" in row_id or \"}\"\
-    \ in row_id:\n            continue\n        seen[row_id] = seen.get(row_id, 0) + 1\n        if re.fullmatch(r\"(?:[A-Z]+-)?\\\
+    AGENT\"].lower()\nphase = os.environ[\"PHASE\"].lower()\nartifact = Path(os.environ[\"ARTIFACT\"])\nartifact_pattern =\
+    \ re.compile(\n    rf\"(?<![\\w./~-]){re.escape(str(artifact))}(?!(?:[\\w/~-]|\\.\\w))\"\n)\n\ncadenza = agent_dir / \"\
+    cadenzas\" / \"personal\" / \"active\"\ntask_board = cadenza / \"01-task-board.md\"\nstatus_board = cadenza / \"02-status.md\"\
+    \ndirectives = cadenza / \"03-urgent-directives.md\"\nhandoffs = cadenza / \"04-handoffs.md\"\nartifact_text = artifact.read_text(errors=\"\
+    replace\") if artifact.exists() else \"\"\n\nmarker = \"COORDINATION UPDATE BLOCKED:\"\n\ndef blocked_for(filename: str)\
+    \ -> bool:\n    return marker in artifact_text and filename in artifact_text\n\ndef rows(path: Path) -> list[list[str]]:\n\
+    \    if not path.exists():\n        return []\n    parsed: list[list[str]] = []\n    for line in path.read_text(errors=\"\
+    replace\").splitlines():\n        stripped = line.strip()\n        if not stripped.startswith(\"|\") or not stripped.endswith(\"\
+    |\"):\n            continue\n        cells = [cell.strip().strip(\"`\") for cell in stripped.strip(\"|\").split(\"|\"\
+    )]\n        if not cells or cells[0].lower() in {\"id\", \"agent\", \"---\"}:\n            continue\n        if all(set(cell)\
+    \ <= {\"-\"} for cell in cells if cell):\n            continue\n        parsed.append(cells)\n    return parsed\n\ndef\
+    \ task_id_errors() -> list[str]:\n    errors: list[str] = []\n    seen: dict[str, int] = {}\n    for cells in rows(task_board):\n\
+    \        if not cells:\n            continue\n        row_id = cells[0]\n        if not row_id or \"{\" in row_id or \"\
+    }\" in row_id:\n            continue\n        seen[row_id] = seen.get(row_id, 0) + 1\n        if re.fullmatch(r\"(?:[A-Z]+-)?\\\
     d+\", row_id):\n            errors.append(\n                f\"01-task-board.md uses global numeric cadenza id {row_id!r};\
     \ \"\n                \"use an owner-scoped id such as agent-T-001\"\n            )\n    for row_id, count in seen.items():\n\
     \        if count > 1:\n            errors.append(\n                f\"01-task-board.md repeats concrete cadenza id {row_id!r}\
-    \ {count} times\"\n            )\n    return errors\n\ntask_ok = False\nfor cells in rows(task_board):\n    lowered =\
-    \ [cell.lower() for cell in cells]\n    owner_ok = agent in lowered\n    state_ok = any(cell == \"done\" or cell.startswith(\"\
-    done \") for cell in lowered)\n    evidence_ok = any(\n        artifact_rel in cell or artifact_name in cell\n       \
-    \ for cell in cells\n    )\n    if owner_ok and state_ok and evidence_ok:\n        task_ok = True\n        break\n\nstatus_text\
-    \ = status_board.read_text(errors=\"replace\") if status_board.exists() else \"\"\nstatus_folded = status_text.lower()\n\
-    status_ok = agent in status_folded and phase in status_folded and (\n    artifact_rel in status_text or artifact_name\
-    \ in status_text\n)\n\nrequired_files = [task_board, status_board, directives, handoffs]\nerrors = [\n    f\"missing canonical\
-    \ active cadenza file {path.name}\"\n    for path in required_files\n    if not path.is_file()\n]\nerrors.extend(task_id_errors())\n\
-    if not task_ok and not blocked_for(\"01-task-board.md\"):\n    errors.append(\n        f\"missing done task-board row\
-    \ for {agent} {phase} with evidence {artifact_rel}\"\n    )\nif not status_ok and not blocked_for(\"02-status.md\"):\n\
-    \    errors.append(\n        f\"02-status.md does not bind {agent} {phase} to evidence {artifact_rel}\"\n    )\n\nif errors:\n\
-    \    print(\"; \".join(errors), file=sys.stderr)\n    sys.exit(1)\nPY"
+    \ {count} times\"\n            )\n    return errors\n\ndef evidence_binds_here(text: str) -> bool:\n    # Both the task-board\
+    \ cell and 02-status.md must name THIS run's concrete\n    # artifact path on disk (GH #633), never a relative path or\
+    \ a prior\n    # engagement's workspace path.\n    if not artifact.is_file():\n        return False\n    return bool(artifact_pattern.search(text))\n\
+    \ntask_ok = False\nfor cells in rows(task_board):\n    lowered = [cell.lower() for cell in cells]\n    owner_ok = agent\
+    \ in lowered\n    state_ok = any(cell == \"done\" or cell.startswith(\"done \") for cell in lowered)\n    evidence_ok\
+    \ = any(evidence_binds_here(cell) for cell in cells)\n    if owner_ok and state_ok and evidence_ok:\n        task_ok =\
+    \ True\n        break\n\nstatus_text = status_board.read_text(errors=\"replace\") if status_board.exists() else \"\"\n\
+    status_folded = status_text.lower()\nstatus_ok = (\n    agent in status_folded\n    and phase in status_folded\n    and\
+    \ evidence_binds_here(status_text)\n)\n\nrequired_files = [task_board, status_board, directives, handoffs]\nerrors = [\n\
+    \    f\"missing canonical active cadenza file {path.name}\"\n    for path in required_files\n    if not path.is_file()\n\
+    ]\nerrors.extend(task_id_errors())\nif not task_ok and not blocked_for(\"01-task-board.md\"):\n    errors.append(\n  \
+    \      f\"missing done task-board row for {agent} {phase} with evidence {artifact}\"\n    )\nif not status_ok and not\
+    \ blocked_for(\"02-status.md\"):\n    errors.append(\n        f\"02-status.md does not bind {agent} {phase} to evidence\
+    \ {artifact}\"\n    )\n\nif errors:\n    print(\"; \".join(errors), file=sys.stderr)\n    sys.exit(1)\nPY"
   condition: stage == 3
   description: Cadenza completion state for bedrock work
   timeout_seconds: 10
@@ -869,35 +883,37 @@ validations:
     {workspace}/cycle-state/bedrock-integration.md\" ARTIFACT_REL='cycle-state/bedrock-integration.md' python - <<'PY'\nimport\
     \ os\nimport re\nimport sys\nfrom pathlib import Path\n\nworkspace = Path(os.environ[\"WORKSPACE\"])\nagent_dir = Path(os.environ[\"\
     AGENT_DIR\"]).expanduser()\nagent = os.environ[\"AGENT\"].lower()\nphase = os.environ[\"PHASE\"].lower()\nartifact = Path(os.environ[\"\
-    ARTIFACT\"])\nartifact_rel = os.environ[\"ARTIFACT_REL\"]\nartifact_name = Path(artifact_rel).name\n\ncadenza = agent_dir\
-    \ / \"cadenzas\" / \"personal\" / \"active\"\ntask_board = cadenza / \"01-task-board.md\"\nstatus_board = cadenza / \"\
-    02-status.md\"\ndirectives = cadenza / \"03-urgent-directives.md\"\nhandoffs = cadenza / \"04-handoffs.md\"\nartifact_text\
-    \ = artifact.read_text(errors=\"replace\") if artifact.exists() else \"\"\n\nmarker = \"COORDINATION UPDATE BLOCKED:\"\
-    \n\ndef blocked_for(filename: str) -> bool:\n    return marker in artifact_text and filename in artifact_text\n\ndef rows(path:\
-    \ Path) -> list[list[str]]:\n    if not path.exists():\n        return []\n    parsed: list[list[str]] = []\n    for line\
-    \ in path.read_text(errors=\"replace\").splitlines():\n        stripped = line.strip()\n        if not stripped.startswith(\"\
-    |\") or not stripped.endswith(\"|\"):\n            continue\n        cells = [cell.strip().strip(\"`\") for cell in stripped.strip(\"\
-    |\").split(\"|\")]\n        if not cells or cells[0].lower() in {\"id\", \"agent\", \"---\"}:\n            continue\n\
-    \        if all(set(cell) <= {\"-\"} for cell in cells if cell):\n            continue\n        parsed.append(cells)\n\
-    \    return parsed\n\ndef task_id_errors() -> list[str]:\n    errors: list[str] = []\n    seen: dict[str, int] = {}\n\
-    \    for cells in rows(task_board):\n        if not cells:\n            continue\n        row_id = cells[0]\n        if\
-    \ not row_id or \"{\" in row_id or \"}\" in row_id:\n            continue\n        seen[row_id] = seen.get(row_id, 0)\
-    \ + 1\n        if re.fullmatch(r\"(?:[A-Z]+-)?\\d+\", row_id):\n            errors.append(\n                f\"01-task-board.md\
-    \ uses global numeric cadenza id {row_id!r}; \"\n                \"use an owner-scoped id such as agent-T-001\"\n    \
-    \        )\n    for row_id, count in seen.items():\n        if count > 1:\n            errors.append(\n              \
-    \  f\"01-task-board.md repeats concrete cadenza id {row_id!r} {count} times\"\n            )\n    return errors\n\ntask_ok\
-    \ = False\nfor cells in rows(task_board):\n    lowered = [cell.lower() for cell in cells]\n    owner_ok = agent in lowered\n\
-    \    state_ok = any(cell == \"done\" or cell.startswith(\"done \") for cell in lowered)\n    evidence_ok = any(\n    \
-    \    artifact_rel in cell or artifact_name in cell\n        for cell in cells\n    )\n    if owner_ok and state_ok and\
-    \ evidence_ok:\n        task_ok = True\n        break\n\nstatus_text = status_board.read_text(errors=\"replace\") if status_board.exists()\
-    \ else \"\"\nstatus_folded = status_text.lower()\nstatus_ok = agent in status_folded and phase in status_folded and (\n\
-    \    artifact_rel in status_text or artifact_name in status_text\n)\n\nrequired_files = [task_board, status_board, directives,\
-    \ handoffs]\nerrors = [\n    f\"missing canonical active cadenza file {path.name}\"\n    for path in required_files\n\
-    \    if not path.is_file()\n]\nerrors.extend(task_id_errors())\nif not task_ok and not blocked_for(\"01-task-board.md\"\
-    ):\n    errors.append(\n        f\"missing done task-board row for {agent} {phase} with evidence {artifact_rel}\"\n  \
-    \  )\nif not status_ok and not blocked_for(\"02-status.md\"):\n    errors.append(\n        f\"02-status.md does not bind\
-    \ {agent} {phase} to evidence {artifact_rel}\"\n    )\n\nif errors:\n    print(\"; \".join(errors), file=sys.stderr)\n\
-    \    sys.exit(1)\nPY"
+    ARTIFACT\"])\nartifact_pattern = re.compile(\n    rf\"(?<![\\w./~-]){re.escape(str(artifact))}(?!(?:[\\w/~-]|\\.\\w))\"\
+    \n)\n\ncadenza = agent_dir / \"cadenzas\" / \"personal\" / \"active\"\ntask_board = cadenza / \"01-task-board.md\"\nstatus_board\
+    \ = cadenza / \"02-status.md\"\ndirectives = cadenza / \"03-urgent-directives.md\"\nhandoffs = cadenza / \"04-handoffs.md\"\
+    \nartifact_text = artifact.read_text(errors=\"replace\") if artifact.exists() else \"\"\n\nmarker = \"COORDINATION UPDATE\
+    \ BLOCKED:\"\n\ndef blocked_for(filename: str) -> bool:\n    return marker in artifact_text and filename in artifact_text\n\
+    \ndef rows(path: Path) -> list[list[str]]:\n    if not path.exists():\n        return []\n    parsed: list[list[str]]\
+    \ = []\n    for line in path.read_text(errors=\"replace\").splitlines():\n        stripped = line.strip()\n        if\
+    \ not stripped.startswith(\"|\") or not stripped.endswith(\"|\"):\n            continue\n        cells = [cell.strip().strip(\"\
+    `\") for cell in stripped.strip(\"|\").split(\"|\")]\n        if not cells or cells[0].lower() in {\"id\", \"agent\",\
+    \ \"---\"}:\n            continue\n        if all(set(cell) <= {\"-\"} for cell in cells if cell):\n            continue\n\
+    \        parsed.append(cells)\n    return parsed\n\ndef task_id_errors() -> list[str]:\n    errors: list[str] = []\n \
+    \   seen: dict[str, int] = {}\n    for cells in rows(task_board):\n        if not cells:\n            continue\n     \
+    \   row_id = cells[0]\n        if not row_id or \"{\" in row_id or \"}\" in row_id:\n            continue\n        seen[row_id]\
+    \ = seen.get(row_id, 0) + 1\n        if re.fullmatch(r\"(?:[A-Z]+-)?\\d+\", row_id):\n            errors.append(\n   \
+    \             f\"01-task-board.md uses global numeric cadenza id {row_id!r}; \"\n                \"use an owner-scoped\
+    \ id such as agent-T-001\"\n            )\n    for row_id, count in seen.items():\n        if count > 1:\n           \
+    \ errors.append(\n                f\"01-task-board.md repeats concrete cadenza id {row_id!r} {count} times\"\n       \
+    \     )\n    return errors\n\ndef evidence_binds_here(text: str) -> bool:\n    # Both the task-board cell and 02-status.md\
+    \ must name THIS run's concrete\n    # artifact path on disk (GH #633), never a relative path or a prior\n    # engagement's\
+    \ workspace path.\n    if not artifact.is_file():\n        return False\n    return bool(artifact_pattern.search(text))\n\
+    \ntask_ok = False\nfor cells in rows(task_board):\n    lowered = [cell.lower() for cell in cells]\n    owner_ok = agent\
+    \ in lowered\n    state_ok = any(cell == \"done\" or cell.startswith(\"done \") for cell in lowered)\n    evidence_ok\
+    \ = any(evidence_binds_here(cell) for cell in cells)\n    if owner_ok and state_ok and evidence_ok:\n        task_ok =\
+    \ True\n        break\n\nstatus_text = status_board.read_text(errors=\"replace\") if status_board.exists() else \"\"\n\
+    status_folded = status_text.lower()\nstatus_ok = (\n    agent in status_folded\n    and phase in status_folded\n    and\
+    \ evidence_binds_here(status_text)\n)\n\nrequired_files = [task_board, status_board, directives, handoffs]\nerrors = [\n\
+    \    f\"missing canonical active cadenza file {path.name}\"\n    for path in required_files\n    if not path.is_file()\n\
+    ]\nerrors.extend(task_id_errors())\nif not task_ok and not blocked_for(\"01-task-board.md\"):\n    errors.append(\n  \
+    \      f\"missing done task-board row for {agent} {phase} with evidence {artifact}\"\n    )\nif not status_ok and not\
+    \ blocked_for(\"02-status.md\"):\n    errors.append(\n        f\"02-status.md does not bind {agent} {phase} to evidence\
+    \ {artifact}\"\n    )\n\nif errors:\n    print(\"; \".join(errors), file=sys.stderr)\n    sys.exit(1)\nPY"
   condition: stage == 5
   description: Cadenza completion state for bedrock integration
   timeout_seconds: 10
@@ -961,6 +977,11 @@ validations:
   description: Inspection report for bedrock contains RISKS
 - type: content_contains
   path: '{workspace}/cycle-state/bedrock-inspection.md'
+  pattern: 'FINDINGS:'
+  condition: stage == 7
+  description: Inspection report for bedrock contains FINDINGS
+- type: content_contains
+  path: '{workspace}/cycle-state/bedrock-inspection.md'
   pattern: 'REQUIRED FIXES:'
   condition: stage == 7
   description: Inspection report for bedrock contains REQUIRED FIXES
@@ -969,44 +990,54 @@ validations:
   condition: stage == 7
   description: Inspection report for bedrock carries no PENDING/TBD placeholder line
   timeout_seconds: 10
-- type: command_succeeds
-  command: grep -qiE '^VERDICT:[[:space:]]*(ACCEPT|REWORK|PASS|FAIL|REJECT)' "{workspace}/cycle-state/bedrock-inspection.md"
+- type: content_regex
+  path: '{workspace}/cycle-state/bedrock-inspection.md'
+  pattern: '^VERDICT: (PASS|REWORK|BLOCKED)[ \t\r]*$'
   condition: stage == 7
-  description: Inspection report for bedrock states a real verdict (ACCEPT/REWORK/PASS/FAIL/REJECT)
+  description: 'Inspection report for bedrock carries a closed verdict line (VERDICT: PASS, VERDICT: REWORK or VERDICT: BLOCKED,
+    alone on its line)'
+- type: command_succeeds
+  command: '! grep -iE ''^[^A-Za-z]*VERDICT[[:space:]]*[:=]'' "{workspace}/cycle-state/bedrock-inspection.md" | grep -vqE
+    ''^VERDICT: (PASS|REWORK|BLOCKED)[[:space:]]*$'''
+  condition: stage == 7
+  description: Inspection report for bedrock carries no verdict line other than the closed one
   timeout_seconds: 10
 - type: command_succeeds
   command: "WORKSPACE=\"{workspace}\" AGENT_DIR=~/.marianne/agents/bedrock AGENT='bedrock' PHASE='inspect' ARTIFACT=\"{workspace}/cycle-state/bedrock-inspection.md\"\
     \ ARTIFACT_REL='cycle-state/bedrock-inspection.md' python - <<'PY'\nimport os\nimport re\nimport sys\nfrom pathlib import\
     \ Path\n\nworkspace = Path(os.environ[\"WORKSPACE\"])\nagent_dir = Path(os.environ[\"AGENT_DIR\"]).expanduser()\nagent\
     \ = os.environ[\"AGENT\"].lower()\nphase = os.environ[\"PHASE\"].lower()\nartifact = Path(os.environ[\"ARTIFACT\"])\n\
-    artifact_rel = os.environ[\"ARTIFACT_REL\"]\nartifact_name = Path(artifact_rel).name\n\ncadenza = agent_dir / \"cadenzas\"\
-    \ / \"personal\" / \"active\"\ntask_board = cadenza / \"01-task-board.md\"\nstatus_board = cadenza / \"02-status.md\"\n\
-    directives = cadenza / \"03-urgent-directives.md\"\nhandoffs = cadenza / \"04-handoffs.md\"\nartifact_text = artifact.read_text(errors=\"\
-    replace\") if artifact.exists() else \"\"\n\nmarker = \"COORDINATION UPDATE BLOCKED:\"\n\ndef blocked_for(filename: str)\
-    \ -> bool:\n    return marker in artifact_text and filename in artifact_text\n\ndef rows(path: Path) -> list[list[str]]:\n\
-    \    if not path.exists():\n        return []\n    parsed: list[list[str]] = []\n    for line in path.read_text(errors=\"\
-    replace\").splitlines():\n        stripped = line.strip()\n        if not stripped.startswith(\"|\") or not stripped.endswith(\"\
-    |\"):\n            continue\n        cells = [cell.strip().strip(\"`\") for cell in stripped.strip(\"|\").split(\"|\"\
-    )]\n        if not cells or cells[0].lower() in {\"id\", \"agent\", \"---\"}:\n            continue\n        if all(set(cell)\
-    \ <= {\"-\"} for cell in cells if cell):\n            continue\n        parsed.append(cells)\n    return parsed\n\ndef\
-    \ task_id_errors() -> list[str]:\n    errors: list[str] = []\n    seen: dict[str, int] = {}\n    for cells in rows(task_board):\n\
-    \        if not cells:\n            continue\n        row_id = cells[0]\n        if not row_id or \"{\" in row_id or \"\
-    }\" in row_id:\n            continue\n        seen[row_id] = seen.get(row_id, 0) + 1\n        if re.fullmatch(r\"(?:[A-Z]+-)?\\\
-    d+\", row_id):\n            errors.append(\n                f\"01-task-board.md uses global numeric cadenza id {row_id!r};\
-    \ \"\n                \"use an owner-scoped id such as agent-T-001\"\n            )\n    for row_id, count in seen.items():\n\
-    \        if count > 1:\n            errors.append(\n                f\"01-task-board.md repeats concrete cadenza id {row_id!r}\
-    \ {count} times\"\n            )\n    return errors\n\ntask_ok = False\nfor cells in rows(task_board):\n    lowered =\
-    \ [cell.lower() for cell in cells]\n    owner_ok = agent in lowered\n    state_ok = any(cell == \"done\" or cell.startswith(\"\
-    done \") for cell in lowered)\n    evidence_ok = any(\n        artifact_rel in cell or artifact_name in cell\n       \
-    \ for cell in cells\n    )\n    if owner_ok and state_ok and evidence_ok:\n        task_ok = True\n        break\n\nstatus_text\
-    \ = status_board.read_text(errors=\"replace\") if status_board.exists() else \"\"\nstatus_folded = status_text.lower()\n\
-    status_ok = agent in status_folded and phase in status_folded and (\n    artifact_rel in status_text or artifact_name\
-    \ in status_text\n)\n\nrequired_files = [task_board, status_board, directives, handoffs]\nerrors = [\n    f\"missing canonical\
-    \ active cadenza file {path.name}\"\n    for path in required_files\n    if not path.is_file()\n]\nerrors.extend(task_id_errors())\n\
-    if not task_ok and not blocked_for(\"01-task-board.md\"):\n    errors.append(\n        f\"missing done task-board row\
-    \ for {agent} {phase} with evidence {artifact_rel}\"\n    )\nif not status_ok and not blocked_for(\"02-status.md\"):\n\
-    \    errors.append(\n        f\"02-status.md does not bind {agent} {phase} to evidence {artifact_rel}\"\n    )\n\nif errors:\n\
-    \    print(\"; \".join(errors), file=sys.stderr)\n    sys.exit(1)\nPY"
+    artifact_pattern = re.compile(\n    rf\"(?<![\\w./~-]){re.escape(str(artifact))}(?!(?:[\\w/~-]|\\.\\w))\"\n)\n\ncadenza\
+    \ = agent_dir / \"cadenzas\" / \"personal\" / \"active\"\ntask_board = cadenza / \"01-task-board.md\"\nstatus_board =\
+    \ cadenza / \"02-status.md\"\ndirectives = cadenza / \"03-urgent-directives.md\"\nhandoffs = cadenza / \"04-handoffs.md\"\
+    \nartifact_text = artifact.read_text(errors=\"replace\") if artifact.exists() else \"\"\n\nmarker = \"COORDINATION UPDATE\
+    \ BLOCKED:\"\n\ndef blocked_for(filename: str) -> bool:\n    return marker in artifact_text and filename in artifact_text\n\
+    \ndef rows(path: Path) -> list[list[str]]:\n    if not path.exists():\n        return []\n    parsed: list[list[str]]\
+    \ = []\n    for line in path.read_text(errors=\"replace\").splitlines():\n        stripped = line.strip()\n        if\
+    \ not stripped.startswith(\"|\") or not stripped.endswith(\"|\"):\n            continue\n        cells = [cell.strip().strip(\"\
+    `\") for cell in stripped.strip(\"|\").split(\"|\")]\n        if not cells or cells[0].lower() in {\"id\", \"agent\",\
+    \ \"---\"}:\n            continue\n        if all(set(cell) <= {\"-\"} for cell in cells if cell):\n            continue\n\
+    \        parsed.append(cells)\n    return parsed\n\ndef task_id_errors() -> list[str]:\n    errors: list[str] = []\n \
+    \   seen: dict[str, int] = {}\n    for cells in rows(task_board):\n        if not cells:\n            continue\n     \
+    \   row_id = cells[0]\n        if not row_id or \"{\" in row_id or \"}\" in row_id:\n            continue\n        seen[row_id]\
+    \ = seen.get(row_id, 0) + 1\n        if re.fullmatch(r\"(?:[A-Z]+-)?\\d+\", row_id):\n            errors.append(\n   \
+    \             f\"01-task-board.md uses global numeric cadenza id {row_id!r}; \"\n                \"use an owner-scoped\
+    \ id such as agent-T-001\"\n            )\n    for row_id, count in seen.items():\n        if count > 1:\n           \
+    \ errors.append(\n                f\"01-task-board.md repeats concrete cadenza id {row_id!r} {count} times\"\n       \
+    \     )\n    return errors\n\ndef evidence_binds_here(text: str) -> bool:\n    # Both the task-board cell and 02-status.md\
+    \ must name THIS run's concrete\n    # artifact path on disk (GH #633), never a relative path or a prior\n    # engagement's\
+    \ workspace path.\n    if not artifact.is_file():\n        return False\n    return bool(artifact_pattern.search(text))\n\
+    \ntask_ok = False\nfor cells in rows(task_board):\n    lowered = [cell.lower() for cell in cells]\n    owner_ok = agent\
+    \ in lowered\n    state_ok = any(cell == \"done\" or cell.startswith(\"done \") for cell in lowered)\n    evidence_ok\
+    \ = any(evidence_binds_here(cell) for cell in cells)\n    if owner_ok and state_ok and evidence_ok:\n        task_ok =\
+    \ True\n        break\n\nstatus_text = status_board.read_text(errors=\"replace\") if status_board.exists() else \"\"\n\
+    status_folded = status_text.lower()\nstatus_ok = (\n    agent in status_folded\n    and phase in status_folded\n    and\
+    \ evidence_binds_here(status_text)\n)\n\nrequired_files = [task_board, status_board, directives, handoffs]\nerrors = [\n\
+    \    f\"missing canonical active cadenza file {path.name}\"\n    for path in required_files\n    if not path.is_file()\n\
+    ]\nerrors.extend(task_id_errors())\nif not task_ok and not blocked_for(\"01-task-board.md\"):\n    errors.append(\n  \
+    \      f\"missing done task-board row for {agent} {phase} with evidence {artifact}\"\n    )\nif not status_ok and not\
+    \ blocked_for(\"02-status.md\"):\n    errors.append(\n        f\"02-status.md does not bind {agent} {phase} to evidence\
+    \ {artifact}\"\n    )\n\nif errors:\n    print(\"; \".join(errors), file=sys.stderr)\n    sys.exit(1)\nPY"
   condition: stage == 7
   description: Cadenza completion state for bedrock inspect
   timeout_seconds: 10
@@ -1123,10 +1154,10 @@ validations:
   description: Reflection report for bedrock carries no PENDING/TBD placeholder line
   timeout_seconds: 10
 - type: command_succeeds
-  command: 'grep -qE ''^verdict: (ACCEPT|ACCEPT_WITH_HOLDS|REWORK)$'' "{workspace}/cycle-state/bedrock-verdict.yaml"'
+  command: 'grep -qE ''^verdict: (ACCEPT|ACCEPT_WITH_HOLDS|REWORK|BLOCKED)$'' "{workspace}/cycle-state/bedrock-verdict.yaml"'
   condition: stage == 11
-  description: 'Cycle verdict for bedrock is ACCEPT, ACCEPT_WITH_HOLDS or REWORK (UNDETERMINED fails: the inspection carried
-    no real VERDICT)'
+  description: 'Cycle verdict for bedrock is ACCEPT, ACCEPT_WITH_HOLDS, REWORK or BLOCKED (UNDETERMINED fails: the inspection
+    carried no real VERDICT)'
   timeout_seconds: 10
 - type: file_exists
   path: '{workspace}/cycle-state/bedrock-maturity-report.yaml'

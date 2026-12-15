@@ -17,7 +17,7 @@ instrument profiles and are never part of this cast.
 
 These files are generated from the compiler's `generic-fleet.yaml`; do not
 edit them independently. Regenerate the complete package after changing a
-canonical seed, lifecycle shape, cadenza seed, or technique contract.
+canonical seed, lifecycle shape, cadenza seed, validator, or technique contract.
 
 Preview box-local installation before granting write authority:
 
