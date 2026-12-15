@@ -269,6 +269,21 @@ mzt agents run forge --task TASK.md --inventory inv.yaml --class work=strong --j
 | `mzt agents list` | Who is installed and castable. `free` is false while a conductor job containing `-NAME-` runs, queues, pends or pauses, and while the agent is reserved in `~/.marianne/agents-reserved.yaml` (env `MZT_AGENTS_RESERVATIONS`). Read-only. |
 | `mzt agents run NAME` | `--task/-t PATH` is required: a TASK.md with GOAL FILES KIND ACCEPT DO_NOT_TOUCH REPORT. `--inventory/-i PATH` (env `MZT_AGENTS_INVENTORY`) is a live-verified capability inventory YAML with no default — refused when neither is set. `--class PHASE=CLASS` is repeatable and passes through to engage. Prints `{ok, job_id, workspace, result_path}` or `{ok: false, code, hint}`; codes `TASK_FIELD_MISSING`, `AGENT_BUSY`, `AGENT_UNKNOWN`, `DEBT_REFUSED`, `SUBMIT_REFUSED`. INTERIM: engages with `--defer-lifecycle`, so each run adds pending lifecycle debt (refused at 3). |
 
+### Readiness and composition availability
+
+`mzt doctor` exits 1 exactly when it reports not ready (one or more errors);
+warnings alone exit 0. Follow each error's clearing command or step. `--json`
+uses the same exit and exposes `ready` (boolean) and `errors` (strings including
+remedies), alongside `errors_count`. `ready` is true exactly when there are no
+errors. `--live` needs one successful agent probe; `--clean` keeps its explicit
+confirmation and does not erase unrelated errors.
+
+The `mzt compose` system is planned and not built. It stays discoverable under
+Planned, outside Getting Started, and exits 1; `mzt compose --help` exits 0.
+For intent-to-score work today, use the composing skill in this plugin or the
+shipped `examples/engineering/lovable-generator.yaml` and
+`examples/engineering/design-to-orchestra.yaml`. Use `mzt compile` for agent configs.
+
 ### Other Commands
 
 ```bash

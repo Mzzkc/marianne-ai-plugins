@@ -5,6 +5,13 @@ description: Use when designing or changing a Marianne score, persistent-agent w
 
 # Composing Marianne Scores
 
+This plugin skill works today. The `mzt compose` CLI system is planned and not
+built: it exits 1 and appears under Planned, outside Getting Started (`--help`
+exits 0). Use this composing skill for intent-to-score design, the shipped
+`examples/engineering/lovable-generator.yaml` and
+`examples/engineering/design-to-orchestra.yaml` as starting points, or
+`mzt compile` for agent configs.
+
 Composition designs a system of minds. The score is not ready because its YAML
 parses; it is ready when its context, authority, outcomes, repair loop, and exact
 release candidate are provable.
