@@ -5,14 +5,19 @@ This contract catalogs all CLI commands exposed by the `mzt` tool (built with Ty
 ---
 
 ## 1. Getting Started
-Commands for initializing, composing, and compiling scores.
+Commands for initializing and compiling scores.
 
 *   **`init`**
     *   *Purpose:* Initialize a fresh Marianne project directory with standard folder structures, specs, and config files.
-*   **`compose`**
-    *   *Purpose:* Not yet implemented: the command prints "The compose system is not yet implemented." The authoring path is score YAML.
 *   **`compile`**
     *   *Purpose:* Legacy compiler path (agent profiles + spec files into score YAML); the current authoring path is score YAML.
+
+---
+
+## Planned
+
+*   **`compose`**
+    *   *Purpose:* The compose system is planned and not built. Invoking it exits 1; `--help` exits 0. It appears under Planned, outside Getting Started so first-run users reach working commands. Today use the composing skill in the plugin, `examples/engineering/lovable-generator.yaml`, `examples/engineering/design-to-orchestra.yaml`, or `mzt compile` for agent configs.
 
 ---
 
@@ -75,7 +80,7 @@ Commands for debugging and log inspection.
 *   **`history [job_id]`**
     *   *Purpose:* One row per attempt from the checkpoint, newest first: instrument and model, outcome, exit code, duration, timestamp, redacted failure cause. Holds no output (GH #488).
 *   **`doctor`**
-    *   *Purpose:* Run readiness checks on the execution environment (PATH, CLI agents, credentials).
+    *   *Purpose:* Run readiness checks on the execution environment (PATH, CLI agents, credentials). Exit 1 exactly when not ready (errors); warnings alone exit 0. Each error names a clearing command or step. `--json` uses the same exit and includes `ready` (boolean), `errors` (remedy-bearing strings) and `errors_count`. `--clean` still confirms deletion; `--live` requires one successful agent probe.
 *   **`remediate <job_id>`**
     *   *Purpose:* Diagnose failed sheets with the self-healing remedy registry and propose (`--dry-run`) or apply (`--yes`) a remedy from persisted job context; never restarts execution (GH #147).
 
