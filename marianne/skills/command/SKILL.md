@@ -483,6 +483,10 @@ mzt modify my-job -c updated.yaml --resume --wait
 ### Rate Limit Recovery
 
 Marianne auto-waits when rate limited (default: 60 minutes, up to 24 cycles).
+A limit holds the model that reported it: `waiting for rate limit: claude-code
+model X` means model X is held and the instrument's other models still run; the
+instrument name alone means the limit named no model and holds all of them.
+`mzt clear-rate-limits -i <instrument>` clears every hold on that instrument.
 A sheet shown WAITING whose instrument is not under "waiting for rate limit" in
 `mzt status` is stranded (its fallback advanced while a refusal was in flight);
 a bare `mzt clear-rate-limits` re-queues it, as does pause then resume.
