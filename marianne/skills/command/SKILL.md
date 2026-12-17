@@ -486,7 +486,10 @@ Marianne auto-waits when rate limited (default: 60 minutes, up to 24 cycles).
 A limit holds the model that reported it: `waiting for rate limit: claude-code
 model X` means model X is held and the instrument's other models still run; the
 instrument name alone means the limit named no model and holds all of them.
-`mzt clear-rate-limits -i <instrument>` clears every hold on that instrument.
+`mzt clear-rate-limits -i <instrument>` clears every hold on that instrument;
+`-i <instrument>:<model>` clears one model's. A sheet that names no model on a
+profile with no `default_model` (builtin `claude-code`, `codex-cli`) is held by
+any limit on the instrument: name the model in the score.
 A sheet shown WAITING whose instrument is not under "waiting for rate limit" in
 `mzt status` is stranded (its fallback advanced while a refusal was in flight);
 a bare `mzt clear-rate-limits` re-queues it, as does pause then resume.
