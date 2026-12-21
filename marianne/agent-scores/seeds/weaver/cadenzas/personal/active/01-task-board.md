@@ -15,10 +15,16 @@ live A2A delegation is available.
 
 When claiming work, add or update one row:
 
-| {agent}-T-001 | {agent} | claimed | Describe the current-cycle task. | `cycle-state/{agent}-plan.md` |
+| {agent}-T-001 | {agent} | claimed | Describe the current-cycle task. | `{workspace}/cycle-state/{agent}-plan.md` |
 
 The format row uses braces as placeholders. Replace them before writing to the
-Active table; do not copy placeholder rows as live claims.
+Active table; do not copy placeholder rows as live claims. `{workspace}` is this
+run's workspace directory, written out in full.
+
+The evidence cell is the ABSOLUTE path of the artifact in this run's workspace
+(it starts with `/`). A relative path such as `cycle-state/{agent}-plan.md` is the
+same in every engagement, so it cannot show that this run did the work, and the
+completion check refuses it.
 
 Status values: `ready`, `claimed`, `blocked`, `review`, `done`, `deferred`.
 Use owner-scoped ids (`{agent}-T-001`, `{agent}-T-002`, ...), not global
