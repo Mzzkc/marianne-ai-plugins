@@ -272,7 +272,10 @@ mzt agents run forge --task TASK.md --inventory inv.yaml --class work=strong --j
 ### Readiness and composition availability
 
 `mzt doctor` exits 1 exactly when it reports not ready (one or more errors);
-warnings alone exit 0. Follow each error's clearing command or step. `--json`
+warnings alone exit 0. Follow each error's clearing command or step. The step
+follows the cause: an agent held by a rate limit (or a live `RATE_LIMITED`) is
+waited out, or its stale hold cleared with `mzt clear-rate-limits -i NAME` or
+`-i NAME:MODEL`; reinstalling or logging in does not end it. `--json`
 uses the same exit and exposes `ready` (boolean) and `errors` (strings including
 remedies), alongside `errors_count`. `ready` is true exactly when there are no
 errors. `--live` needs one successful agent probe; `--clean` keeps its explicit
