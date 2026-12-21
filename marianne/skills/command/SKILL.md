@@ -427,6 +427,11 @@ not a measurement.
   attempt cost `(from sheets)`, which is the figure the loop and sheet caps read; `$0.00` with
   `cost-uncertain` sheets means no priced route, not free work.
 - **Rate limits**: Current wait count
+- **Job timeout**: a line `Job timeout: not charged while waiting for a rate limit` or
+  `... while waiting for a composer decision` (`deadline.charge_held_by` in `--json`) means the
+  conductor's `job_timeout_seconds` is stopped because the job can do nothing until the limit
+  ends or a composer resolves a FERMATA; it is not a stall to fix by raising the timeout. Resolve
+  the FERMATA (`mzt resolve`) and the charge resumes; no line means the budget is being charged.
 - **Instrument column**: `codex-cli (was claude-code: execution_timeout after 30m)` means the
   fallback played and the primary spent 30 minutes first; the duration beside the status is
   the winning attempt's only. `mzt diagnose` lists every attempt with its instrument,

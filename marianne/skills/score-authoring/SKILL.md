@@ -245,8 +245,8 @@ project's worktree or a scratch clone names those roots in
 `schedule.max_wall_seconds` bounds one scheduled tick of a recurring score.
 Set it under `schedule:`; the old root spelling warns as V328 for one release.
 The conductor's `job_timeout_seconds` counts only accumulated RUNNING time,
-including resumed work, so pauses, downtime and waiting out a rate limit do
-not spend that limit.
+including resumed work, so pauses, downtime, waiting out a rate limit and
+waiting for a composer to resolve a FERMATA do not spend that limit.
 A one-shot score has no absolute tick deadline — per-sheet timeouts, idle
 detection and the conductor's accumulated RUNNING budget form its envelope.
 The three timers sit side by side, with what each bounds and what happens
