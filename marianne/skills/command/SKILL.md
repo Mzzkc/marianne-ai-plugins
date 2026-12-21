@@ -34,7 +34,7 @@ surviving artifacts, failed stage and supported next action. Distinguish message
 delivery, activation, native completion and product acceptance. Routine controls do
 not assign an ordinary conductor daemon maintenance or implementation authority.
 
-**The conductor (daemon) is required for `mzt run`.** Without a running conductor, only `--dry-run` and `mzt validate` work.
+**The conductor (daemon) is required for `mzt run`.** Without a running conductor, only `--dry-run` and `mzt validate` work to run or check a score. To read what was last recorded, `mzt status`, `mzt errors` and `mzt history` answer without it from the conductor's registry, read-only, and say `Conductor not running` and `last recorded state`; that is history, never a live state, and `--watch` still needs the conductor. They take no `--workspace`.
 Daemon start/stop/restart requires authority over that service. Ordinary job control
 does not grant authority to disrupt other active performances.
 
