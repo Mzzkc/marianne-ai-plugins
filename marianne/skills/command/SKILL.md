@@ -507,7 +507,9 @@ mzt modify my-job -c updated.yaml --resume --wait
 
 ### Rate Limit Recovery
 
-Marianne auto-waits when rate limited (default: 60 minutes, up to 24 cycles).
+Marianne auto-waits when rate limited: for the time the provider states (at most a day,
+then it asks again), or 60 seconds when it states none it can read. Refusals in a row on
+one route double that wait, up to an hour, until the route answers.
 A limit holds the model that reported it: `waiting for rate limit: claude-code
 model X` means model X is held and the instrument's other models still run; the
 instrument name alone means the limit named no model and holds all of them.
