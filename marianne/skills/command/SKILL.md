@@ -534,6 +534,14 @@ retries as E009 on such text, that is a profile pattern gap: file it against the
 builtin profile (GH #507). A user-layer copy of a builtin replaces it whole, so a
 pattern the builtin gains is missing there until re-copied; `mzt instruments
 check <name> --live` shows what the route actually answers.
+When an interactive sheet is ended as limited, the evidence is on disk and in
+the log: the `interactive_provider_error_screen` log line names the `kind`, the
+profile `pattern` that matched and a `screen_tail` (at most 600 characters of
+screen text, which may hold whatever the agent displayed). A fallback attempt
+runs under the attempt number of the one it replaces, so the earlier session's
+transcript is kept beside the current one as `~/.marianne/interactive-logs/
+<session>.log.1`, `.2` (the newest five; `mzt logs` lists them oldest first)
+instead of being overwritten (GH #645).
 
 ```bash
 mzt status my-job    # Shows PAUSED (rate_limited)
